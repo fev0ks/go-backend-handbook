@@ -18,6 +18,7 @@
 - [Apply, delete, scale](#apply-delete-scale)
 - [Полезные флаги и алиасы](#полезные-флаги-и-алиасы)
 - [Быстрый troubleshooting workflow](#быстрый-troubleshooting-workflow)
+- [Interview-ready answer](#interview-ready-answer)
 
 ---
 
@@ -55,7 +56,7 @@ gke_mycompany_europe-west4_prod
 
 ```bash
 # Получить credentials для GKE кластера (Google Cloud)
-export KUBECONFIG=/Users/fev0ks/.kube/config
+export KUBECONFIG=~/.kube/config
 gcloud container clusters get-credentials prod --region europe-west4 --project mycompany
 ```
 ```
@@ -312,7 +313,7 @@ kubectl run netshoot --image=nicolaka/netshoot -it --rm --restart=Never -n produ
 ```bash
 # Посмотреть что внутри запущенного контейнера без exec (если нет shell)
 kubectl debug -it api-server-7d6b8f9c4-xkp2m --image=busybox --target=api-server
-# Ephemeral container — Go 1.16+ / K8s 1.23+
+# Ephemeral container — K8s 1.23+ (GA с 1.25); нужен для distroless/scratch образов
 ```
 
 ---
@@ -449,7 +450,7 @@ kubectl port-forward svc/kafka-ui 8080:8080 -n default
 kubectl port-forward svc/postgres 5433:5432 -n default
 
 # Пробросить сервис на порт 9080 (удалённый порт — 9081)
-kubectl port-forward svc/mycompany-platform-core 9080:9081 -n default
+kubectl port-forward svc/platform-core 9080:9081 -n default
 ```
 ```
 Forwarding from 127.0.0.1:5433 -> 5432
@@ -828,3 +829,19 @@ kubectl exec api-server-7d6b8f9c4-xkp2m -n production -- env | sort
 # Нет ли OOM за последнее время
 kubectl get events -n production --field-selector reason=OOMKilling
 ```
+
+---
+
+## Interview-ready answer
+
+**1. Pod не стартует — как диагностировать?**
+
+- Сначала `kubectl get pods` — статус подсказывает класс проблемы (Pending / ImagePullBackOff / CrashLoopBackOff / OOMKilled). Затем `kubectl describe pod` — секция Events внизу почти всегда содержит причину (FailedScheduling, неверный tag, failed probe). Для падающего приложения — `kubectl logs --previous`: логи именно того контейнера, который умер.
+
+**2. Чем describe отличается от logs и events?**
+
+- `logs` — stdout/stderr самого приложения; `describe` — состояние объекта глазами Kubernetes (probes, лимиты, mounts) плюс его события; `get events` — события всего namespace, полезно когда непонятно, какой объект виноват. Диагностика обычно идёт describe → events → logs.
+
+**3. Service не отдаёт трафик на pod — что проверять?**
+
+- `kubectl get endpoints <svc>`: если ENDPOINTS пуст — selector Service не совпадает с labels pod-ов (`get pods --show-labels`) либо pod-ы не проходят readiness probe (не-ready pod из endpoints исключается). `port-forward` к pod-у напрямую помогает отделить проблему приложения от проблемы маршрутизации.
