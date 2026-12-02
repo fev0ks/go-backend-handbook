@@ -12,6 +12,7 @@
 4. [Gauges: in-flight, queue depth и текущее состояние](./04-gauges-inflight-queue-depth.md)
 5. [Метрики операций с хранилищем](./05-storage-operation-metrics.md)
 6. [Метрики Go runtime и процесса в production](./06-go-runtime-and-process-metrics.md)
+7. [Метрики read-through кеша: кеш курсов валют](./07-read-through-cache-metrics.md)
 
 Первые три статьи образуют RED-view для request-driven сервиса. Gauges
 добавляют saturation и capacity context. Storage metrics связывают

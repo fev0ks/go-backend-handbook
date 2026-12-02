@@ -242,6 +242,8 @@ burn rate = 0.01 / 0.001 = 10
 Полная конфигурация multi-window multi-burn-rate зависит от SLO period,
 evaluation interval и error budget policy. Здесь важна модель: порог alert
 выводится из SLO, а не задаётся как одинаковые `5% ошибок` для всех сервисов.
+Как выводить пороги для alerts на причины и чем page отличается от ticket —
+в [Alerts: что будит дежурного и как выбрать порог](../07-alerts-and-thresholds.md).
 
 ---
 

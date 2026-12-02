@@ -19,7 +19,10 @@ production-сигналов.
    counter functions, aggregation, vector matching, histograms и missing data.
 6. [Prometheus UI и Grafana](./04-prometheus-ui-and-grafana.md) — table-first
    диагностика, service/per-pod views и dashboards.
-7. [Практические паттерны метрик](./practical-metric-patterns/README.md) — HTTP
+7. [Alerts: что будит дежурного и как выбрать порог](./07-alerts-and-thresholds.md) —
+   page против ticket, вывод порога из SLO, бизнеса и механики, `for` и время
+   обнаружения, `absent`.
+8. [Практические паттерны метрик](./practical-metric-patterns/README.md) — HTTP
    traffic/errors/latency, queues, connection pools, cache, вызовы хранилища и
    метрики Go runtime и процесса.
 
@@ -38,6 +41,10 @@ production-сигналов.
 | Чем Counter, Gauge, Histogram и Summary отличаются на графике и в запросе? | Metric types |
 | Почему `rate()` выполняют до `sum()`? | PromQL |
 | Как выбрать buckets и посчитать SLO? | Latency histograms |
+| Почему p99 по buckets может сильно отличаться от настоящего? | Latency histograms |
+| Что теряется, когда под с метриками умирает? | Metrics flow |
+| Когда будить дежурного и откуда брать порог alert? | Alerts |
+| Почему hit ratio не видит отказ источника за кешем? | Read-through cache metrics |
 | Когда queue depth нужно суммировать, а когда брать `max`? | Gauges |
 | Как связать HTTP p95 с pool wait и Postgres latency? | Storage metrics |
 | Чем Go heap отличается от RSS и container memory? | Go runtime/process metrics |

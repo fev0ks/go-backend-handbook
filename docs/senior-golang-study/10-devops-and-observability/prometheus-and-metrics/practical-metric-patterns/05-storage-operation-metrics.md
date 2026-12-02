@@ -229,6 +229,10 @@ Errors не включены в denominator hit ratio: это отдельный
 Если продукт определяет любой cache error как miss/fallback, dashboard всё равно
 полезно разделяет эффективность данных и технические отказы.
 
+Разбор полного набора метрик для read-through кеша перед платным источником —
+включая stale, backoff и возраст значений — в
+[Метриках read-through кеша](./07-read-through-cache-metrics.md).
+
 Hit ratio нельзя оценивать без состава нагрузки. Рост новых уникальных keys штатно
 снижает ratio; одинаковое значение при разных TTL, capacity и routes имеет
 разный смысл. Проверяют cache latency, eviction/expiration, backend fallback rate
