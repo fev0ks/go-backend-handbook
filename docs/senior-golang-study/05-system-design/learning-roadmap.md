@@ -48,7 +48,7 @@
 | 2 | Что оценивает интервьюер | [Как проходить System Design Interview](./interview-cases/00.1-how-to-approach.md) | — |
 | 3 | Пять фаз разбора задачи | [Как проходить System Design Interview](./interview-cases/00.1-how-to-approach.md) | [C4-диаграммы: уровни и interview playbook](./c4-model/README.md) |
 | 4 | Уточняющие вопросы и границы задачи | [Как проходить System Design Interview](./interview-cases/00.1-how-to-approach.md) | — |
-| 5 | Оценка нагрузки в уме | [Back-of-envelope и вывод capacity](./interview-cases/00.1-how-to-approach.md) | — |
+| 5 | Оценка нагрузки в уме | [Back-of-envelope и вывод capacity](./interview-cases/00.1-how-to-approach.md) | [Сквозной расчёт нагрузки](./interview-cases/00.2-capacity-estimation-walkthrough.md) |
 | 6 | REST API, идемпотентность и выбор топологии | [API design](../08-networking-and-api/api-design/README.md) | [Idempotency](./reliability-patterns/06-idempotency.md), [Монолит и микросервисы](../04-architecture-and-patterns/service-topologies/01-monolith-vs-modular-monolith-vs-microservices.md) |
 | 7 | Сквозной разбор ленты и каталога | [Avito / Classifieds](./interview-cases/13-avito-classifieds.md) | [Twitter / Social Feed](./interview-cases/08.1-twitter-social-feed.md) |
 | 8 | Балансировка L4/L7 и gRPC | [CDN, балансировщик и reverse proxy](../08-networking-and-api/request-lifecycle/04-cdn-load-balancer-reverse-proxy.md) | [gRPC](../08-networking-and-api/protocols/03-api-styles/02-grpc.md) |
