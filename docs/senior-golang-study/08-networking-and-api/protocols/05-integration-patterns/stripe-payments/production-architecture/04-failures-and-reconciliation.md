@@ -7,6 +7,7 @@
 - [Потерянный webhook](#потерянный-webhook)
 - [Lease и параллельные workers](#lease-и-параллельные-workers)
 - [Какие состояния сверять](#какие-состояния-сверять)
+- [Ledger и финансовая сверка](#ledger-и-финансовая-сверка)
 - [Классификация ошибок](#классификация-ошибок)
 - [Failure matrix](#failure-matrix)
 - [Метрики и alerts](#метрики-и-alerts)
@@ -83,8 +84,10 @@ sequenceDiagram
 повторный capture, архитектура не должна полагаться на случайный provider error
 как на механизм идемпотентности.
 
-Если повтор mutation нежелателен или provider key уже недоступен, worker сначала
-выполняет retrieve и сравнивает `amount_captured`, currency и status.
+Схема предполагает повтор внутри окна хранения ключа. За пределами окна
+worker сначала запрашивает PaymentIntent по сохранённому ID и проверяет статус,
+валюту и сумму `amount_received`. Сумму списания по конкретному Charge
+проверяют по его полю `amount_captured`.
 
 ---
 
@@ -93,12 +96,11 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Scheduler
     participant Reconciler as reconciliation-worker
     participant PaymentDB as Payment DB
     participant Stripe
 
-    Scheduler->>Reconciler: Запустить pending-state scan
+    Note over Reconciler: Плановая сверка
     Reconciler->>PaymentDB: SELECT candidates<br/>старше SLA + LIMIT
     PaymentDB-->>Reconciler: capture_pending / unknown
 
@@ -158,9 +160,9 @@ claim выполняется одной короткой транзакцией:
 WITH candidate AS (
     SELECT id
     FROM payment_operations
-    WHERE status IN ('pending', 'retry_scheduled', 'unknown')
-      AND next_attempt_at <= now()
-      AND (lease_until IS NULL OR lease_until < now())
+    WHERE (status IN ('pending', 'retry_scheduled', 'unknown')
+           AND next_attempt_at <= now())
+       OR (status = 'running' AND lease_until <= now())
     ORDER BY next_attempt_at
     FOR UPDATE SKIP LOCKED
     LIMIT 1
@@ -182,7 +184,19 @@ Lease должен превышать ожидаемое время одного
 
 Если worker не может доказать, что владеет актуальным lease/version, он не должен
 перетирать результат более нового worker. Для финального update используется
-optimistic condition по operation version или lease token.
+проверка номера захвата. Каждый claim увеличивает `attempt_count`. Worker
+сохраняет возвращённое значение и использует его при завершении:
+
+```sql
+UPDATE payment_operations
+SET status = 'succeeded', lease_until = NULL, updated_at = now()
+WHERE id = $1 AND status = 'running' AND attempt_count = $2
+  AND lease_until > now()
+RETURNING payment_id;
+```
+
+Только получив строку, worker в этой же транзакции обновляет платёж и пишет
+событие в outbox. При потере захвата результат проверит текущий владелец.
 
 ---
 
@@ -190,7 +204,7 @@ optimistic condition по operation version или lease token.
 
 | Локальный state | Что получить у Stripe | Возможный переход |
 | --- | --- | --- |
-| `creating` | PaymentIntent по прежнему create key или сохранённому `pi_...` | Сохранить provider ID либо повторить create |
+| `creating` | Retrieve по известному `pi_...`; при потере ID проверить подтверждённые события и журнал запросов Stripe | Повтор create допустим в пределах окна идемпотентности. После него оставить исход неопределённым до сверки |
 | `authorized` около deadline | `requires_capture`, capturable amount, capture deadline | Продолжить, cancel или alert по policy |
 | `capture_pending` | PaymentIntent status и captured amount | `captured`, retry или terminal failure |
 | `cancel_pending` | PaymentIntent status | `canceled` либо проверить, не был ли уже capture |
@@ -209,6 +223,70 @@ refunded payment имеет успешные Refund rows на полную су�
 
 Несовпадение не исправляется слепым `UPDATE`: сначала сохраняется reconciliation
 incident с локальным и provider snapshot для аудита.
+
+---
+
+## Ledger и финансовая сверка
+
+У booking-сервиса и финансовой команды разные вопросы к одной оплате. Чтобы
+решить, можно ли подтвердить бронь, сервису достаточно проверить у Stripe
+статус платежа, сумму и валюту. Чтобы объяснить, сколько денег магазин получил
+после комиссий и возвратов, нужна история денежных движений за период.
+Её может вести бухгалтерская система. Если сам сервис рассчитывает остатки
+кошельков или обязательства перед партнёрами, ему нужен собственный журнал
+проводок (ledger) с привязкой к бизнес-операциям.
+
+### Как выглядит проводка
+
+В простой модели одна строка переводит одну сумму между двумя учётными
+счетами в одной валюте. Обе стороны фиксируются одной вставкой. Например,
+для журнала одного юрлица достаточно такой формы строки:
+
+| journal_key (уникальный) | Счёт по дебету | Счёт по кредиту | Сумма в центах | Валюта |
+| --- | --- | --- | ---: | --- |
+| `capture:payment-42` | Средства у Stripe | Расчёты с покупателем | 10000 | EUR |
+| `fee:txn-1` | Расход на комиссию | Средства у Stripe | 300 | EUR |
+| `refund:refund-17` | Расчёты с покупателем | Средства у Stripe | 2000 | EUR |
+
+Пример предполагает списание 100 EUR, комиссию 3 EUR и частичный возврат
+20 EUR без дополнительных сборов или возврата комиссии. Движение по счёту
+«Средства у Stripe» составит `10000 − 300 − 2000 = 7700` центов, то есть
+77 EUR. Авторизация карты сама по себе ещё не создаёт проводку списания.
+
+В записи также сохраняют время и ссылку на источник — локальную операцию
+и, когда он известен, соответствующий объект Stripe. Переход платежа и
+проводку в одной БД фиксируют одной транзакцией. Если журнал ведёт отдельный
+сервис, событие передают через outbox, а запись дедуплицируют по
+`journal_key`. Для каждого частичного возврата нужен свой ключ. Повтор с тем
+же ключом и другими реквизитами требует разбора. Ошибку в проведённой сумме
+исправляют отдельной корректирующей проводкой, сохраняя исходную запись.
+
+### С чем сравнивать журнал
+
+1. Загрузить движения баланса Stripe за период, включая комиссии, возвраты и
+   корректировки. В `BalanceTransaction` есть идентификатор `txn_…`, источник
+   `source`, валюта, сумма `amount`, комиссия `fee` и изменение баланса
+   `net = amount − fee`. При постраничной загрузке строки сохраняют с уникальным
+   ключом по аккаунту Stripe и `txn_…`, а позицию чтения — после сохранения
+   страницы. [Поля BalanceTransaction](https://docs.stripe.com/api/balance_transactions/object)
+2. Сопоставить движения с локальными операциями. Например, `source = ch_…`
+   связывает поступление с конкретным Charge, а `re_…` — возврат с Refund.
+   По одной операции Stripe может учесть поступление и комиссию в одной строке,
+   тогда как локально это две проводки. Сверяют их сумму по счёту «Средства у
+   Stripe» в валюте баланса. При конвертации дополнительно учитывают курс и
+   валюту расчёта. [Типы движений баланса](https://docs.stripe.com/reports/balance-transaction-types)
+3. Проверить обе стороны за одинаковый период с одинаковой границей времени.
+   Если в примере обе строки Stripe уже учтены, а локальный возврат пропущен,
+   локально получится 97 EUR против 77 EUR у Stripe. Сверка находит внешний
+   возврат без проводки. Обратное расхождение — локальная проводка без
+   подтверждённого внешнего движения. Позднюю запись перепроверяют после
+   окна задержки. Подтверждённое расхождение сохраняют для разбора по ID и
+   сумме. Повторный прогон сверки не должен инициировать новый возврат.
+4. Если вопрос касается поступления денег в банк, для автоматических выплат
+   берут состав конкретной выплаты из отчёта Stripe и сверяют её сумму с
+   банковской выпиской. Одна выплата может объединять много заказов и возвратов.
+   Для ручных выплат состав магазин сопоставляет самостоятельно.
+   [Отчёт Stripe по выплатам](https://docs.stripe.com/reports/payout-reconciliation)
 
 ---
 
@@ -234,7 +312,7 @@ Backoff без jitter синхронизирует workers после массо
 | Окно | Что уже произошло | Что ещё не произошло | Безопасное восстановление |
 | --- | --- | --- | --- |
 | Create operation committed, Stripe не вызван | Локальная command durable | Provider object отсутствует | Worker выполняет create с сохранённым key |
-| Stripe create выполнен, local save нет | Intent может существовать | `pi_...` локально не записан | Повтор create с тем же key |
+| Stripe create выполнен, local save нет | Intent может существовать | `pi_...` локально не записан | Повтор в пределах окна идемпотентности, затем сверка |
 | Webhook inbox committed, HTTP response потерян | Event durable | Stripe не знает про `2xx` | Duplicate insert и повторный `2xx` |
 | Payment state committed, outbox publish нет | Domain state и outbox durable | Consumer не уведомлён | Outbox worker публикует event |
 | Broker publish выполнен, ack потерян | Consumer мог получить event | Outbox может быть pending | Повтор publish, consumer inbox dedupe |
@@ -271,6 +349,6 @@ worker errors > 0».
 > а локальный commit ещё нет. Поэтому operation и idempotency key сохраняются до
 > вызова, retry использует тот же key, а неоднозначный результат получает status
 > `unknown`. Lease позволяет другому worker продолжить задачу после crash, но не
-> заменяет provider idempotency. Reconciliation выбирает только pending/unknown
+> заменяет provider idempotency. Операционная сверка выбирает pending/unknown
 > states старше SLA, получает авторитетный Stripe object и применяет ту же domain
 > transition, что webhook handler, вместе с outbox event в одной транзакции.

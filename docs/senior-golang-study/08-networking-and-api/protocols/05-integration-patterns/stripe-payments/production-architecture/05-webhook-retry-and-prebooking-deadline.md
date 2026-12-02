@@ -113,14 +113,22 @@ sequenceDiagram
     participant Stripe
     participant PaymentAPI as payment-api
     participant PaymentDB as Payment DB
-    participant Reconciler as reconciliation-worker
-
     Stripe->>PaymentAPI: POST event evt_123
     PaymentAPI->>PaymentDB: BEGIN + INSERT inbox
     PaymentDB--xPaymentAPI: DB временно недоступна
     PaymentAPI-->>Stripe: HTTP 503
     Note over Stripe,PaymentAPI: Stripe запланирует delivery retry
 
+```
+
+Пока Stripe ждёт повторной доставки, фоновая сверка продолжает обработку.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant PaymentDB as Payment DB
+    participant Reconciler as Сверка
+    participant Stripe
     Reconciler->>PaymentDB: Найти pending payment<br/>до decision_deadline
     PaymentDB-->>Reconciler: payment_id + pi_id
     Reconciler->>Stripe: GET PaymentIntent pi_123
@@ -130,12 +138,10 @@ sequenceDiagram
     Reconciler->>PaymentDB: payment = authorized<br/>INSERT PaymentAuthorized outbox
     Reconciler->>PaymentDB: COMMIT
 
-    Stripe->>PaymentAPI: Поздний retry evt_123
-    PaymentAPI->>PaymentDB: INSERT inbox evt_123
-    PaymentAPI->>PaymentDB: COMMIT
-    PaymentAPI-->>Stripe: HTTP 200
-    Note over PaymentAPI,PaymentDB: Worker применит event идемпотентно
 ```
+
+При поздней доставке того же события endpoint сохраняет его в inbox и отвечает
+`200` после commit. Worker учитывает уже применённый результат сверки.
 
 Последовательность recovery:
 
@@ -197,12 +203,19 @@ provider state вообще без этого event. Поэтому кроме e
 
 | Stripe state к моменту истечения prebooking | Действие |
 | --- | --- |
-| `requires_payment_method` или `requires_action` | Пометить checkout expired, освободить prebooking, предложить новую попытку |
+| `requires_payment_method` или `requires_action` | Закрыть checkout, освободить prebooking и сохранить команду cancel для старого intent. Новый checkout для того же взноса ждёт подтверждения исхода старого |
 | `requires_capture`, но начать/завершить booking уже нельзя | Не бронировать; создать idempotent cancel operation и освободить authorization |
 | `requires_capture`, prebooking ещё valid и хватает safety margin | Продолжить booking → capture |
 | `succeeded`/captured при automatic-capture policy, а prebooking истёк | Не бронировать вслепую; запустить refund/compensation policy и alert |
 | Stripe временно недоступен | Освободить business prebooking по его TTL, оставить payment в `resolution_pending` и продолжить reconciliation |
 | Provider и локальная БД расходятся | Зафиксировать reconciliation incident; не исправлять деньги слепым `UPDATE` |
+
+Cancel конкурирует с завершением 3DS в уже открытой вкладке. При конфликте
+или таймауте сервер читает тот же PaymentIntent. Если он перешёл в
+`requires_capture`, сервер добивается отмены холда. При `processing` продолжает
+сверку, при `succeeded` запускает предусмотренный возврат. Повторное получение
+этого исхода использует ту же компенсационную операцию. Старый checkout
+остаётся закрытым для бронирования. [Отмена PaymentIntent](https://docs.stripe.com/api/payment_intents/cancel)
 
 Самое важное правило:
 

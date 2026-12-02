@@ -327,11 +327,25 @@ CREATE UNIQUE INDEX payments_provider_id_uq
     ON payments (provider, provider_payment_id)
     WHERE provider_payment_id IS NOT NULL;
 
+-- PostgreSQL 15+. NULL обозначает оплату заказа целиком.
+CREATE UNIQUE INDEX payments_collectible_item_uq
+    ON payments (order_id, payment_plan_item_id) NULLS NOT DISTINCT
+    WHERE status NOT IN ('failed', 'canceled');
+
 CREATE INDEX payments_order_id_idx ON payments (order_id);
 CREATE INDEX payments_pending_idx ON payments (status, updated_at);
 CREATE INDEX payments_reconcile_idx ON payments (next_reconcile_at)
     WHERE next_reconcile_at IS NOT NULL;
 ```
+
+Индекс разрешает замену попытки только после окончательного отказа или
+подтверждённой отмены. Статус `requires_payment_method` позволяет повторить
+подтверждение прежнего intent. Пока прежний intent допускает подтверждение,
+платёж остаётся активным. Для заказа используется один согласованный план оплаты:
+блокировка заказа сериализует также смену плана между полной оплатой и взносами.
+
+При конфликте уникальности обработчик перечитывает попытку в новой транзакции
+и возвращает её состояние. Выполненный платёж закрывает взнос для новой оплаты.
 
 Все суммы хранятся в минимальных единицах валюты. Полный `client_secret`, PAN,
 CVC и другие карточные данные в эту таблицу не записываются. `business_key`
@@ -365,6 +379,9 @@ CREATE TABLE payment_operations (
     CHECK (amount IS NULL OR amount > 0)
 );
 
+CREATE INDEX payment_operations_expired_idx
+    ON payment_operations (lease_until) WHERE status = 'running';
+
 CREATE INDEX payment_operations_ready_idx
     ON payment_operations (next_attempt_at)
     WHERE status IN ('pending', 'retry_scheduled', 'unknown');
@@ -372,8 +389,8 @@ CREATE INDEX payment_operations_ready_idx
 
 `unknown` означает неоднозначный результат: запрос мог дойти до Stripe, но
 ответ потерян. Такой статус нельзя автоматически превращать в новый effect с
-другим key. Worker повторяет запрос с прежним key или сначала читает объект из
-Stripe.
+другим key. Если известен ID, worker читает объект Stripe. Повтор команды с прежним
+ключом ограничен сроком хранения ключа у провайдера.
 
 ### `refunds`
 
@@ -396,6 +413,8 @@ Refund — отдельная сущность, потому что запрос
 `refunded` выставляется только когда возвращена вся captured-сумма; иначе статус
 равен `partially_refunded`.
 
+Для учёта остатков и проверки сумм после комиссий см. [пример проводок и финансовой сверки](./04-failures-and-reconciliation.md#ledger-и-финансовая-сверка).
+
 ### `stripe_event_inbox`
 
 ```sql
@@ -413,7 +432,7 @@ CREATE TABLE stripe_event_inbox (
     processed_at      timestamptz,
     last_error        text,
     CHECK (status IN ('pending', 'processing', 'retry_scheduled',
-                      'processed', 'dead_letter'))
+                      'processed', 'ignored', 'dead_letter'))
 );
 
 CREATE INDEX stripe_event_inbox_ready_idx
@@ -642,7 +661,7 @@ Provider status хранится отдельно в `provider_status`. Лока
 
 | Сбой | Поведение системы |
 | --- | --- |
-| Ответ Stripe create потерян | Operation становится `unknown`; повтор с тем же key или retrieve находит исходный intent |
+| Ответ Stripe create потерян | Operation становится `unknown`; retrieve по известному ID или повтор create в пределах окна идемпотентности; при потере ID за пределами окна — сверка |
 | Один webhook пришёл дважды | Второй `INSERT inbox` конфликтует по `event_id`, endpoint всё равно отвечает `2xx` |
 | Inbox DB недоступна | Endpoint отвечает `5xx`, чтобы Stripe повторил доставку |
 | Worker упал после локального commit | Незавершённая inbox/operation запись снова claim-ится после lease timeout |

@@ -73,24 +73,29 @@ Decline до авторизации вернёт intent в `requires_payment_met
 
 ```mermaid
 flowchart LR
-    A[PaymentIntent создан<br/>движения денег нет] --> B[Confirm<br/>3-D Secure при необходимости]
-    B --> C[Банк одобрил сумму]
-    C --> D[Stripe автоматически<br/>выполняет capture]
-    D --> E[succeeded<br/>деньги списаны]
+    A[Confirm] --> B[Банк одобрил]
+    B --> C[Автосписание]
+    C --> D[succeeded]
 ```
 
 ### Manual capture
 
 ```mermaid
 flowchart LR
-    A[PaymentIntent создан] --> B[Confirm<br/>3-D Secure при необходимости]
-    B --> C[Банк авторизовал сумму]
-    C --> D[requires_capture<br/>средства удерживаются]
-    D --> E{Результат бронирования}
-    E -->|успех| F[Capture]
-    F --> G[succeeded<br/>деньги списаны]
-    E -->|ошибка| H[Cancel]
-    H --> I[canceled<br/>удержание снято]
+    A[Создан intent] --> B[Confirm и проверка банка]
+    B --> C[requires_capture]
+```
+
+Если банку нужна 3-D Secure, покупатель проходит проверку во время confirm.
+В состоянии `requires_capture` сумма зарезервирована. Дальше решение зависит от брони.
+
+```mermaid
+flowchart TB
+    B{Бронь у поставщика}
+    B -->|Подтверждена| C[Capture]
+    B -->|Получен отказ| D[Cancel]
+    C --> S[succeeded · списано]
+    D --> X[canceled · холд снят]
 ```
 
 Схемы показывают основной карточный путь. Для асинхронных способов оплаты после
@@ -180,7 +185,7 @@ Manual capture полезен, если внешний шаг укладывае
 
 | Локальный статус | Смысл | Допустимое следующее действие |
 | --- | --- | --- |
-| `intent_creation_pending` | Локальная команда создана, вызов Stripe ещё не подтверждён | Повторить create с тем же key |
+| `intent_creation_pending` | Локальная команда создана, вызов Stripe ещё не подтверждён | Повторить create в окне идемпотентности, после него сверить исход |
 | `requires_customer_action` | Нужен 3DS или redirect | Ждать клиента или expiry |
 | `authorized` | Есть capturable amount и deadline | Запустить booking saga |
 | `capture_pending` | Бронь успешна, capture запрошен | Идемпотентно повторять/reconcile |

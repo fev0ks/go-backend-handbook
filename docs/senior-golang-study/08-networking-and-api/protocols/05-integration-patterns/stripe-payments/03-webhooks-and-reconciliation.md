@@ -160,7 +160,7 @@ Inbox по `event.id` защищает только от повторной до
 
 ```sql
 UPDATE payments
-SET status = 'captured', captured_amount = $2, updated_at = now()
+SET status = 'captured', amount_captured = $2, updated_at = now()
 WHERE id = $1
   AND status IN ('authorized', 'capture_pending', 'processing');
 ```
@@ -208,9 +208,15 @@ manual-capture booking flow минимально рассматривают:
 | `payment_intent.succeeded` | Зафиксировать captured amount и завершить capture command |
 | `payment_intent.payment_failed` | Записать попытку и разрешить новый payment method по правилам состояния |
 | `payment_intent.canceled` | Зафиксировать освобождение hold и завершить cancel command |
-| `refund.created` | Создать/обновить локальную refund operation как pending |
-| `refund.updated` | Обновить сумму, ARN и состояние |
+| `refund.created` | Сопоставить по ID возврата и применить фактический `Refund.status`, включая `succeeded` |
+| `refund.updated` | Обновить состояние конкретного возврата и банковский референс, когда он доступен |
 | `refund.failed` | Поставить retry/operations alert, не считать деньги возвращёнными |
+
+Запоздавший `refund.created` может прийти после `refund.updated`. При конфликте
+с локальным исходом worker запрашивает текущий Refund по ID. Под блокировкой
+платежа он обновляет запись возврата, пересчитывает сумму по всем успешным
+возвратам этого платежа и фиксирует оба изменения одной транзакцией.
+[Ответ Stripe на создание возврата](https://docs.stripe.com/api/refunds/create)
 
 `charge.refunded` полезен как агрегированный сигнал о сумме возврата по Charge,
 но официальная документация рекомендует как минимум слушать `refund.created` для

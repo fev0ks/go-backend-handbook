@@ -48,7 +48,7 @@
 - [Ограничение частоты запросов](./protocols/05-integration-patterns/03-rate-limiting.md) — fixed window, sliding window, token bucket, реализация в Redis без гонок, fail-open против fail-closed
 - [Рабочие реализации ограничителей](./protocols/05-integration-patterns/examples/README.md) — компилируемый Go с тестами: три алгоритма за одним интерфейсом
 - [Telegram Bot API](./protocols/05-integration-patterns/telegram-bot-api/README.md) — webhook против long polling, дедупликация апдейтов, лимиты отправки, состояние диалога, клавиатуры и обратные вызовы
-- [Stripe payments](./protocols/05-integration-patterns/stripe-payments/README.md) — lifecycle платежа, authorization/capture перед бронированием, durable webhooks, локальное тестирование и разбор mycompany
+- [Stripe payments](./protocols/05-integration-patterns/stripe-payments/README.md) — lifecycle платежа, authorization/capture перед бронированием, durable webhooks, локальное тестирование и пример интеграции с системой бронирования
 
 ### [API Design](./api-design/)
 

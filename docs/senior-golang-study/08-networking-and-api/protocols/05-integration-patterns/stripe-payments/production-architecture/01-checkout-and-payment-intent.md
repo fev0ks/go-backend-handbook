@@ -36,16 +36,15 @@
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Client
     participant BookingAPI as booking-api
     participant BookingDB as Booking DB
     participant PaymentAPI as payment-api
 
-    Client->>BookingAPI: POST /orders/{id}/payments<br/>Idempotency-Key
+    Note over BookingAPI: Запрос checkout
     BookingAPI->>BookingDB: BEGIN
-    BookingAPI->>BookingDB: SELECT order + price snapshot
+    BookingAPI->>BookingDB: Блокировать взнос<br/>проверить цену
     BookingDB-->>BookingAPI: amount, currency, version
-    BookingAPI->>BookingDB: UPSERT checkout attempt<br/>по client key
+    BookingAPI->>BookingDB: Выбрать активную попытку<br/>или создать первую
     BookingAPI->>BookingDB: COMMIT
     Note over BookingAPI,BookingDB: Booking transaction закрыта
 
@@ -55,9 +54,11 @@ sequenceDiagram
     BookingAPI->>BookingDB: BEGIN
     BookingAPI->>BookingDB: Сохранить payment_id в checkout attempt
     BookingAPI->>BookingDB: COMMIT
-    BookingAPI-->>Client: payment_id + client_secret или pending
+    Note over BookingAPI: Checkout готов или pending
 ```
 
+Браузер вызывает `POST /orders/{id}/payments` с клиентским ключом. В ответ
+получает ID платежа и секрет для подтверждения либо статус ожидания.
 Frontend не передаёт итоговую сумму в `CreatePayment`. `booking-api` перечитывает
 заказ, применяет скидки и налоги и фиксирует price snapshot. Внутренний
 `business_key` может иметь вид:
@@ -69,6 +70,15 @@ order:{orderID}:plan-item:{itemID}:attempt:{attemptNo}
 Повтор пользовательского запроса с тем же client idempotency key находит
 существующий checkout attempt. Повтор внутреннего вызова с тем же `business_key`
 находит тот же `Payment`.
+
+Две вкладки могут прислать разные ключи для одного взноса. В первой транзакции
+booking-api берёт строку взноса (при полной оплате — заказа) через
+`SELECT ... FOR UPDATE`. Под этой блокировкой он проверяет оплату и ссылку
+на текущую попытку. Уже оплаченный взнос закрыт, для незавершённой попытки
+обе вкладки получают один `attemptNo` и один `business_key`. Пока исход
+неизвестен, ссылка сохраняется. Только после подтверждённого окончательного
+неуспеха прежней попытки можно сменить её на следующую под той же блокировкой.
+Во всех путях создания попытки используется одна и та же строка блокировки.
 
 Почему вызов `payment-api` расположен после первого commit:
 
@@ -124,7 +134,14 @@ Stripe request содержит как минимум:
 Сетевой ответ не записывается в память «на потом»: TX P2 сохраняет
 `provider_payment_id` и итог operation. Если ответ неоднозначен, нельзя создать
 новый intent с другим key. Operation переходит в `unknown`, а worker повторяет
-запрос с прежним key либо получает состояние Stripe object.
+запрос с исходными параметрами в пределах окна хранения ключа. Для API v1
+Stripe может удалить ключ спустя 24 часа. Консервативный cutoff считают от
+сохранённого времени создания операции с запасом, включая время доставки
+запроса. При известном `pi_...` выполняют retrieve. Если ID утерян и окно
+закрылось, автоматический create останавливают. Операция остаётся `unknown`
+до сопоставления с подтверждённым событием или журналом Stripe по внутреннему
+идентификатору, аккаунту, сумме и валюте. Пустой результат поиска сам по себе
+не доказывает, что запрос не дошёл. [Stripe API v1: идемпотентность](https://docs.stripe.com/api/idempotent_requests)
 
 ### Почему не одна транзакция
 
@@ -179,8 +196,8 @@ redirect и подделанного frontend request.
 | До commit checkout attempt | Ничего | Клиент безопасно повторяет запрос |
 | После checkout commit, до `payment-api` | Checkout attempt без `payment_id` | `booking-api` повторяет `CreatePayment` с тем же `business_key` |
 | После TX P1, до Stripe call | Payment и pending operation | Worker claim-ит operation |
-| Stripe создал intent, ответ потерян | Operation `unknown`, `pi_id` локально может отсутствовать | Повторить create с тем же Stripe key |
-| После Stripe response, до TX P2 | Stripe intent есть, operation ещё pending/running | Тот же key возвращает прежний результат |
+| Stripe создал intent, ответ потерян | Operation `unknown`, `pi_id` локально может отсутствовать | В пределах окна повторить create с тем же ключом, далее сверка |
+| После Stripe response, до TX P2 | Stripe intent есть, operation ещё pending/running | В пределах окна повтор возвращает сохранённый результат, далее сверка |
 | После TX P2, до ответа frontend | Payment связан с `pi_...` | Повтор checkout возвращает существующий payment |
 | После client confirm, вкладка закрыта | Stripe state изменился, backend ждёт event | Webhook/reconciliation завершает переход |
 
@@ -205,6 +222,6 @@ redirect и подделанного frontend request.
 > Сначала я короткой транзакцией сохраняю локальный Payment и create operation со
 > стабильным Stripe idempotency key, затем после commit вызываю Stripe и второй
 > короткой транзакцией сохраняю `pi_...`. Если ответ потерян, operation становится
-> `unknown`, а повтор использует прежний key и не создаёт второй PaymentIntent.
+> `unknown`. В окне идемпотентности допустим повтор с исходным ключом, после него нужна сверка.
 > Frontend получает `client_secret` и выполняет confirm/3-D Secure, но не помечает
 > заказ оплаченным: backend ждёт webhook или reconciliation.

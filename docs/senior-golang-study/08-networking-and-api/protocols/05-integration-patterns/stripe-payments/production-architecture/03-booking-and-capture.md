@@ -96,17 +96,16 @@ Payment и booking остаются разными state machine. `authorized` �
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Broker
     participant Worker as booking-worker
     participant BookingDB as Booking DB
     participant Supplier
 
-    Broker-->>Worker: PaymentAuthorized.v1
+    Note over Worker: PaymentAuthorized.v1
     Worker->>BookingDB: BEGIN TX B1
     Worker->>BookingDB: INSERT booking inbox<br/>ON CONFLICT DO NOTHING
     Worker->>BookingDB: UPSERT saga по payment_id
     Worker->>BookingDB: COMMIT TX B1
-    Worker-->>Broker: ack
+    Note over Worker: Подтвердить доставку
 
     Worker->>BookingDB: BEGIN TX B2
     Worker->>BookingDB: Claim saga + lease<br/>state = booking
@@ -160,12 +159,11 @@ merchant reference, отдельная операция проверки либ�
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Broker
     participant Worker as payment-worker
     participant PaymentDB as Payment DB
     participant Stripe
 
-    Broker-->>Worker: BookingConfirmed.v1<br/>или BookingRejected.v1
+    Note over Worker: Результат брони
     Worker->>PaymentDB: BEGIN TX C1
     Worker->>PaymentDB: INSERT consumer inbox<br/>ON CONFLICT DO NOTHING
     alt BookingConfirmed
@@ -174,7 +172,7 @@ sequenceDiagram
         Worker->>PaymentDB: INSERT cancel operation<br/>payment = cancel_pending
     end
     Worker->>PaymentDB: COMMIT TX C1
-    Worker-->>Broker: ack
+    Note over Worker: Подтвердить доставку
 
     Worker->>PaymentDB: BEGIN TX C2
     Worker->>PaymentDB: Claim operation + lease

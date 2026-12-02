@@ -15,7 +15,7 @@
 Sandbox позволяет проверить настоящую машину состояний Stripe без движения
 денег. Но один успешный платёж картой `4242` проверяет только happy path. Для
 booking-flow важнее доказать, что authorization не превращается в ранний capture,
-дубли webhook не дублируют эффекты, а timeout восстанавливается тем же ключом.
+дубли webhook не дублируют эффекты, а потерянный ответ восстанавливается повтором в окне идемпотентности или сверкой.
 
 ---
 
@@ -118,7 +118,7 @@ cancel, intent становится `canceled`, а Refund не создаётс�
 | Успешная Visa | `pm_card_visa` |
 | Общий decline | `pm_card_visa_chargeDeclined` |
 | Недостаточно средств | `pm_card_visa_chargeDeclinedInsufficientFunds` |
-| Ошибка обработки | `pm_card_visa_chargeDeclinedProcessingError` |
+| Ошибка обработки | `pm_card_chargeDeclinedProcessingError` |
 
 Интерактивный checkout через Elements дополнительно проверяется тестовыми
 номерами:
@@ -140,7 +140,31 @@ cancel, intent становится `canceled`, а Refund не создаётс�
 ## Проверка подписанного webhook в Go
 
 `stripe-go` содержит helper для создания тестовой подписи. Тест передаёт handler
-те же raw bytes, которые были подписаны.
+те же raw bytes, которые были подписаны. В примере обработчик вызывает
+`put` только после проверки подписи. В сервисе эта функция выполняет
+`INSERT ... ON CONFLICT (event_id) DO NOTHING` и возвращает успех после commit.
+
+```go
+func webhookHandler(secret string, put func(stripe.Event) error) http.Handler {
+    return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+        body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 1 << 20))
+        if err != nil {
+            http.Error(w, "invalid body", http.StatusBadRequest)
+            return
+        }
+        event, err := webhook.ConstructEvent(body, r.Header.Get("Stripe-Signature"), secret)
+        if err != nil {
+            http.Error(w, "invalid event", http.StatusBadRequest)
+            return
+        }
+        if err := put(event); err != nil {
+            http.Error(w, "inbox unavailable", http.StatusServiceUnavailable)
+            return
+        }
+        w.WriteHeader(http.StatusOK)
+    })
+}
+```
 
 ```go
 func TestWebhookStoresSignedEvent(t *testing.T) {
@@ -158,14 +182,25 @@ func TestWebhookStoresSignedEvent(t *testing.T) {
         Secret:  secret,
     })
 
-    req := httptest.NewRequest(http.MethodPost, "/webhooks/stripe", bytes.NewReader(payload))
-    req.Header.Set("Stripe-Signature", signed.Header)
-    rec := httptest.NewRecorder()
+    inbox := make(map[string]stripe.Event)
+    handler := webhookHandler(secret, func(event stripe.Event) error {
+        if _, exists := inbox[event.ID]; !exists {
+            inbox[event.ID] = event
+        }
+        return nil
+    })
 
-    handler(secret).ServeHTTP(rec, req)
-
-    if rec.Code != http.StatusOK {
-        t.Fatalf("status: got %d, want 200", rec.Code)
+    for delivery := 1; delivery <= 2; delivery++ {
+        req := httptest.NewRequest(http.MethodPost, "/webhooks/stripe", bytes.NewReader(payload))
+        req.Header.Set("Stripe-Signature", signed.Header)
+        rec := httptest.NewRecorder()
+        handler.ServeHTTP(rec, req)
+        if rec.Code != http.StatusOK {
+            t.Fatalf("delivery %d: status %d", delivery, rec.Code)
+        }
+        if len(inbox) != 1 || inbox["evt_test_1"].Type != "payment_intent.amount_capturable_updated" {
+            t.Fatalf("delivery %d: unexpected inbox: %v", delivery, inbox)
+        }
     }
 }
 ```
