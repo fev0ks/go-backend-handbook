@@ -112,6 +112,8 @@ func NewTracerProvider(
 }
 ```
 
+Вызов `otel.SetTextMapPropagator` обязателен: без него `otel.GetTextMapPropagator()` возвращает no-op propagator, instrumentation молча игнорирует входящий `traceparent`, и каждый сервис начинает собственный трейс. В логах при этом `trace_id` есть, но у каждого сервиса свой.
+
 В примере OTLP/gRPC exporter читает стандартные `OTEL_EXPORTER_OTLP_*` environment variables. Endpoint, TLS, headers и timeout лучше задавать deployment configuration, а не зашивать в binary.
 
 Чтобы не перегружать пример, ключи resource attributes заданы строками. В application code полезно использовать constants/functions из версии `semconv`, совместимой с dependency graph. При обновлении OpenTelemetry держите версии `otel`, `otel/sdk`, exporter, contrib instrumentation и `semconv` совместимыми.

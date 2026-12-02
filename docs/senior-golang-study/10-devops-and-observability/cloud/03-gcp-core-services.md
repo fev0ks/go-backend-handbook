@@ -775,7 +775,10 @@ Cloud Run автоматически отправляет `stdout` и `stderr` �
 - метрики backlog для Pub/Sub/Cloud Tasks workers;
 - контроль connection pool и насыщения базы данных;
 - retention и sinks для логов с учётом требований и стоимости;
-- корреляция logs и traces через trace context.
+- корреляция logs и traces через trace context: в Cloud Logging она работает через специальные поля `logging.googleapis.com/trace` и `logging.googleapis.com/spanId`, а не через произвольное поле `trace_id`.
+
+Отправка трейсов в Cloud Trace через Telemetry (OTLP) API, роли доступа и сравнение с Tempo на GKE разобраны в
+[06-trace-delivery-tempo-and-gcp.md](../tracing-and-opentelemetry/06-trace-delivery-tempo-and-gcp.md).
 
 Cloud Monitoring автоматически собирает метрики многих GCP-сервисов. Для
 метрик приложения можно использовать OpenTelemetry или Managed Service for

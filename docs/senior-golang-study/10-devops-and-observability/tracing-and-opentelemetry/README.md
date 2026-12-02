@@ -12,7 +12,8 @@
 - связывать traces, metrics и logs через exemplars и `trace_id`;
 - искать slow/error traces по TraceQL и читать waterfall без ложных выводов;
 - выбирать stable semantic conventions, отделять собственные attributes и планировать их миграцию;
-- объяснить, как RCA-agent читает telemetry и как трассировать работу самого агента.
+- объяснить, как RCA-agent читает telemetry и как трассировать работу самого агента;
+- описать путь спана до Tempo и Cloud Trace и переключить backend конфигурацией Collector.
 
 ## Материалы и порядок чтения
 
@@ -21,6 +22,7 @@
 3. [Сквозной пример trace](./03-end-to-end-trace-example.md) — реальные `trace_id`/`span_id`, synchronous и asynchronous boundaries, links и корреляция с logs.
 4. [Tempo и расследование по traces](./04-tempo-and-trace-investigation.md) — workflow расследования, TraceQL, waterfall, service graphs и диагностика пропавших spans.
 5. [AI-агенты для анализа телеметрии и RCA](./05-ai-agents-for-telemetry-analysis.md) — два контура `telemetry → agent` и `agent → telemetry`, роли LangGraph/LangChain/Langfuse, tools, guardrails и поэтапное внедрение.
+6. [Доставка трейсов: Tempo и Google Cloud](./06-trace-delivery-tempo-and-gcp.md) — путь спана от `span.End()` до backend'а, устройство Tempo 2.x и 3.0, Cloud Trace через Telemetry (OTLP) API, связь логов и трейсов в Cloud Logging.
 
 ---
 
@@ -43,6 +45,9 @@
 - [W3C Trace Context](https://www.w3.org/TR/trace-context/)
 - [OpenTelemetry Collector](https://opentelemetry.io/docs/collector/)
 - [Grafana Tempo](https://grafana.com/docs/tempo/latest/)
+- [Tempo 3.0: migrate to 3](https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/migrate-to-3/)
+- [Google Cloud: Telemetry (OTLP) API](https://docs.cloud.google.com/stackdriver/docs/otlp/overview)
+- [Google Cloud: structured logging](https://docs.cloud.google.com/logging/docs/structured-logging)
 - [TraceQL](https://grafana.com/docs/tempo/latest/traceql/)
 - [Grafana Tempo MCP server](https://grafana.com/docs/tempo/latest/api_docs/mcp-server/)
 - [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)

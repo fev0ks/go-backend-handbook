@@ -235,6 +235,8 @@ flowchart LR
 
 Collector повышает надежность доставки, но не превращает tracing в exactly-once pipeline. Observability должна переживать пропуски и дубли, а не становиться частью correctness бизнес-операции.
 
+Устройство Tempo изнутри (Tempo 2.x и путь записи через Kafka в Tempo 3.0) и тот же поток в Google Cloud разобраны в [Доставка трейсов: Tempo и Google Cloud](./06-trace-delivery-tempo-and-gcp.md).
+
 ---
 
 ## Head sampling и tail sampling

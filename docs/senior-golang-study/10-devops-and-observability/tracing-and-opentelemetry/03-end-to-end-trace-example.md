@@ -364,7 +364,7 @@ Missing span не всегда означает баг business code. Возмо
 
 | Симптом | Вероятная причина | Что проверить |
 | --- | --- | --- |
-| Downstream начал новый trace | Нет Inject/Extract или propagators различаются | Headers/metadata и instrumentation обеих сторон |
+| Downstream начал новый trace | Нет Inject/Extract, propagators различаются или глобальный propagator не установлен (по умолчанию no-op) | Headers/metadata и instrumentation обеих сторон |
 | Есть client span, нет server span | Downstream не instrumented или его exporter failed | Service SDK, Collector receive/export metrics |
 | Виден server span без client parent | Proxy/service mesh изменил context или caller не instrumented | Hop-by-hop headers и trust-boundary policy |
 | Trace обрывается перед shutdown | Batch не flushed | Shutdown order и deadline |

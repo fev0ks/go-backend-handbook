@@ -50,6 +50,8 @@ flowchart LR
 
 Приложение может экспортировать прямо в Tempo-compatible OTLP endpoint, но production pipeline через Collector/Alloy обычно удобнее для batching, routing, redaction и sampling.
 
+Компоненты самого Tempo (distributor, ingester в 2.x, Kafka, block-builder и live-store в 3.0) разобраны в [Доставка трейсов: Tempo и Google Cloud](./06-trace-delivery-tempo-and-gcp.md).
+
 ---
 
 ## Как найти нужный trace
