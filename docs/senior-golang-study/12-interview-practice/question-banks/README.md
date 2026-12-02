@@ -16,8 +16,9 @@
 ### Сводные и тематические банки
 
 - [Топ-50 вопросов Go-собеседований](./top50_interview_questions.md) — вопросы по частоте упоминаний с короткими interview-ready ответами.
+- [Go для Andersen и plata](./sobes-tech-andersen-plata/README.md) — 120 вопросов Middle+ и Senior с авторскими ответами и задачами.
 - [Возможные вопросы на собеседовании](./interview-questions.md) — широкий банк по Go, базам данных, брокерам, сетям, ОС, инфраструктуре и архитектуре.
-- [Go, паттерны, БД, железо и безопасность](./an_interview_questions.md) — большая подборка по всему backend-стеку.
+- [Go, паттерны, БД, железо и безопасность](./an_interview_questions.md) — большая подборка по всему backend-стеку. [Английская версия](./an_interview_questions_eng.md).
 - [ОС, память и Go runtime](./oz_interview_questions.md) — тематический прогон с упором на системные основы.
 - [20 задач с Go-собеседований](./questions-olezhek28go.md) — тренажёр по concurrency, runtime, каналам, интерфейсам и HTTP.
 
