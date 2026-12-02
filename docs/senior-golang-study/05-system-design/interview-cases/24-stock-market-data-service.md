@@ -628,3 +628,4 @@ Gateway заменяет pending quotes последним state → batch ос�
 - [Redis Pub/Sub](../../07-message-brokers-and-streaming/05-redis-pubsub.md)
 - [MongoDB time series](../../06-databases/database-systems-catalog/04-mongodb.md)
 - [Подписки на цену авиабилетов](./21-flight-price-alerts.md) — другой класс price subscriptions с минутной freshness
+- [37. Stock Broker](./37-stock-broker.md) — тот же поток котировок со стороны брокера плюс заявки, FIX-сессия, деньги и сверка с биржей
