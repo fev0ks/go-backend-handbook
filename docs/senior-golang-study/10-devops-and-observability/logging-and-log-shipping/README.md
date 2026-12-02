@@ -17,7 +17,7 @@
 
 Foundation:
 - [Logs Pipeline Overview](./01-logs-pipeline-overview.md)
-- [Logging In Go And Why Wrap Logger](./02-logging-in-go-and-why-wrap-logger.md)
+- [Logging In Go And Why Wrap Logger](./02-logging-in-go-and-why-wrap-logger.md) — обёртка над логгером, как `trace_id` попадает в лог из `context`, `request_id` против `trace_id`, где связь логов с трейсом рвётся
 
 Platforms:
 - [Elasticsearch Log Pipeline](./04-elasticsearch-log-pipeline.md)
@@ -40,4 +40,5 @@ Delivery And Collectors:
 - чем index-based поиск отличается от label-based;
 - как различать `text`, `keyword`, `match`, `term` и `wildcard` при расследовании по логам;
 - почему `S3` и `GCS` хороши для архива, но не заменяют нормальный log query engine;
+- как `trace_id` попадает в лог и почему у сервисов могут оказаться разные `trace_id`;
 - где главные риски: потеря логов, backpressure, cardinality, retention cost, noisy fields.
