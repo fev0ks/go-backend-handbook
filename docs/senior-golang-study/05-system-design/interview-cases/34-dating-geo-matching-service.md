@@ -15,7 +15,7 @@
 - [Interview-ready answer](#interview-ready-answer)
 - [Связанные материалы и источники](#связанные-материалы-и-источники)
 
-Разбор на 45–60 минут по [общему плану интервью](./00-how-to-approach.md).
+Разбор на 45–60 минут по [общему плану интервью](./00.1-how-to-approach.md).
 Основные углубления — географический поиск в радиусе `N` и создание одного
 матча при двух конкурентных лайках. Чат после матча считаем отдельной системой.
 
@@ -818,7 +818,7 @@ change stream доставляет изменения → Match Worker пере�
 
 Redis не становится обязательным геоиндексом только из-за команды `GEOSEARCH`,
 а Kafka не нужна только из-за асинхронности. Конкретный брокер и хранилище
-выбираются по [шаблону из общего фреймворка](./00-how-to-approach.md): replay,
+выбираются по [шаблону из общего фреймворка](./00.1-how-to-approach.md): replay,
 порядок, retention, hot keys, отказ и операционная цена.
 
 ---
@@ -913,7 +913,7 @@ Redis не становится обязательным геоиндексом 
 
 ## Связанные материалы и источники
 
-- [Как проходить System Design Interview](./00-how-to-approach.md) — API, access patterns и выбор хранилищ.
+- [Как проходить System Design Interview](./00.1-how-to-approach.md) — API, access patterns и выбор хранилищ.
 - [Uber / Ride-Sharing](./06-uber-ride-sharing.md) — H3-кандидаты, точная проверка и частые location updates.
 - [Airbnb Booking](./31-airbnb-booking.md) — геопоиск как проекция и точный transactional path.
 - [Photo Stories](./25-photo-stories-service.md) — media upload, CDN, privacy и viewer relations.

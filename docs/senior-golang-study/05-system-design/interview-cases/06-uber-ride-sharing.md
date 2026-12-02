@@ -681,7 +681,7 @@ H3 лучше для Uber потому что:
 
 ## Связанные материалы
 
-- [Как проходить System Design Interview](./00-how-to-approach.md)
+- [Как проходить System Design Interview](./00.1-how-to-approach.md)
 - [Redis](../../06-databases/database-systems-catalog/08-redis.md)
 - [PostgreSQL: транзакции и блокировки](../../06-databases/database-systems-catalog/postgresql/04-transactions-and-locking.md)
 - [Kafka](../../07-message-brokers-and-streaming/01-kafka.md)

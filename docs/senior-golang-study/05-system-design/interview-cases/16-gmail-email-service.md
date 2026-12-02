@@ -246,7 +246,7 @@ flowchart TB
 
 **Push Gateway** — real-time-доставка в клиент.
 - *Зачем:* мгновенное «новое письмо» в открытые web/mobile-клиенты (WebSocket/SSE; закрытым — mobile push).
-- *Почему stateless + routing в Redis:* тот же connection-слой, что в [04. Chat](./04-chat-messaging.md); протоколы — [WebSocket](../../08-networking-and-api/protocols/04-realtime/01-websocket.md), [SSE](../../08-networking-and-api/protocols/04-realtime/02-sse.md).
+- *Почему stateless + routing в Redis:* тот же connection-слой, что в [04.1 Chat](./04.1-chat-messaging.md); протоколы — [WebSocket](../../08-networking-and-api/protocols/04-realtime/01-websocket.md), [SSE](../../08-networking-and-api/protocols/04-realtime/02-sse.md).
 
 **Mailbox API** — чтение ящика для клиентов.
 - *Зачем:* list/thread/labels/search/flags для клиентов.
@@ -275,7 +275,7 @@ label_index (для списков по label):
   → «открыть Inbox» = range-scan (user_id, INBOX) LIMIT 50 — один шард, один scan
 ```
 
-`msg_id` — time-ordered (Snowflake-подобный, как в [04. Chat](./04-chat-messaging.md)): сортировка по времени без отдельного поля, cursor-пагинация «старее чем».
+`msg_id` — time-ordered (Snowflake-подобный, как в [04.1 Chat](./04.1-chat-messaging.md)): сортировка по времени без отдельного поля, cursor-пагинация «старее чем».
 
 ### Inbound-пайплайн: от SMTP до ящика
 

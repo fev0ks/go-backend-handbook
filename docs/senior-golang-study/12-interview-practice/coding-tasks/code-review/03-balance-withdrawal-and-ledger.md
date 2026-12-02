@@ -741,7 +741,7 @@ HAVING u.balance <> COALESCE(SUM(l.amount), 0);
 Для мультивалютной модели инвариант держится **по каждой валюте отдельно**, а
 общая сумма по всем записям системы должна давать ноль внутри валюты — разбор
 двойной записи и FX-счетов см. в
-[Payment System](../../../05-system-design/interview-cases/11-payment-system.md),
+[Payment System](../../../05-system-design/interview-cases/11.1-payment-system.md),
 раздел «Ledger: неизменяемый лог».
 
 ### Повторы
@@ -959,7 +959,7 @@ require.Equal(t, int64(start-100), readBalance(t, pool, userID))
   паттерн Idempotency Key и его реализация в PostgreSQL.
 - [Transactional Outbox и идемпотентность](../../../06-databases/database-systems-catalog/postgresql/14-outbox-and-idempotency.md) —
   публикация событий об операции без dual-write.
-- [Payment System](../../../05-system-design/interview-cases/11-payment-system.md) —
+- [Payment System](../../../05-system-design/interview-cases/11.1-payment-system.md) —
   двойная запись, мультивалютный ledger, сверка с PSP.
 - [Партиционирование](../../../06-databases/database-systems-catalog/postgresql/05-partitioning.md) —
   секционирование растущих таблиц и ограничения индексов.

@@ -25,7 +25,7 @@
 
 Статья о том, где обычный backend перестаёт работать: какие стены (walls) появляются на каждом уровне нагрузки, почему их нельзя обойти добавлением подов, и какими приёмами их обходят Twitter, Discord, Stripe, Cloudflare и другие компании.
 
-Это не разбор одной конкретной системы, а набор паттернов и ограничений, которые отличают систему на 1K RPS от системы на 1M+ RPS. Разборы конкретных задач лежат рядом — в [interview-cases](interview-cases/), а порядок работы над задачей на собеседовании описан в [00-how-to-approach.md](interview-cases/00-how-to-approach.md).
+Это не разбор одной конкретной системы, а набор паттернов и ограничений, которые отличают систему на 1K RPS от системы на 1M+ RPS. Разборы конкретных задач лежат рядом — в [interview-cases](interview-cases/), а порядок работы над задачей на собеседовании описан в [00.1-how-to-approach.md](interview-cases/00.1-how-to-approach.md).
 
 ---
 
@@ -611,7 +611,7 @@ Backend читает посты всех, на кого он подписан, �
                                тех немногих, кто попал в pull-категорию
 ```
 
-Гибрид решает задачу знаменитости, потому что дорогих авторов мало: пороговое число подписчиков подбирается так, чтобы в pull-категорию попадали единицы процентов авторов, а объём работы на запись оставался предсказуемым. Порог считают от бюджета записи, а не берут круглым числом — подробный расчёт в [08-twitter-social-feed.md](interview-cases/08-twitter-social-feed.md).
+Гибрид решает задачу знаменитости, потому что дорогих авторов мало: пороговое число подписчиков подбирается так, чтобы в pull-категорию попадали единицы процентов авторов, а объём работы на запись оставался предсказуемым. Порог считают от бюджета записи, а не берут круглым числом — подробный расчёт в [08.1-twitter-social-feed.md](interview-cases/08.1-twitter-social-feed.md).
 
 ```mermaid
 flowchart TB
@@ -958,7 +958,7 @@ Rolling update на 10 000 подов занимает часы, поэтому 
 запись  p99: 5–70 мс    →  5 мс (стабильно)
 ```
 
-Суть: модель данных и API остались теми же, изменилась только реализация движка. Это редкий случай, когда выигрыш даёт замена реализации, а не переделка дизайна. Подробнее о том, что ScyllaDB совместима с Cassandra, — в [04-chat-messaging.md](interview-cases/04-chat-messaging.md).
+Суть: модель данных и API остались теми же, изменилась только реализация движка. Это редкий случай, когда выигрыш даёт замена реализации, а не переделка дизайна. Подробнее о том, что ScyllaDB совместима с Cassandra, — в [04.1-chat-messaging.md](interview-cases/04.1-chat-messaging.md).
 
 ### WhatsApp: сотни миллионов пользователей на маленькой команде
 
@@ -984,7 +984,7 @@ Rolling update на 10 000 подов занимает часы, поэтому 
 - **Outbox** для всех изменений состояния, чтобы событие и запись в БД не расходились.
 - **Сверки** — ежедневное сравнение своих проводок с выписками банков.
 
-Суть: деньгам нужна строгая согласованность, но масштабировать её можно — идемпотентность плюс шардирование по счёту, а не глобальные транзакции. См. [11-payment-system.md](interview-cases/11-payment-system.md).
+Суть: деньгам нужна строгая согласованность, но масштабировать её можно — идемпотентность плюс шардирование по счёту, а не глобальные транзакции. См. [11.1-payment-system.md](interview-cases/11.1-payment-system.md).
 
 ### Cloudflare: десятки миллионов запросов в секунду на edge
 
@@ -1038,7 +1038,7 @@ Rolling update на 10 000 подов занимает часы, поэтому 
 | Сотни терабайт истории | Горячий слой в Cassandra на месяц, всё старше — в объектное хранилище |
 | Несколько регионов | Либо у чата есть домашний регион, либо строгим порядком между регионами жертвуют осознанно |
 
-Строки таблицы — это стены из начала статьи, приложенные к одной задаче: память и радиус поражения, координация, fan-out, хранение, география. Полный расчёт памяти, трафика, доставок, хранения и запаса на отказы вынесен в отдельный разбор — [WebSocket Chat at Scale](interview-cases/04.1-websocket-chat-capacity.md). Функциональная часть мессенджера — схема данных, порядок сообщений, статусы доставки — в [04-chat-messaging.md](interview-cases/04-chat-messaging.md).
+Строки таблицы — это стены из начала статьи, приложенные к одной задаче: память и радиус поражения, координация, fan-out, хранение, география. Полный расчёт памяти, трафика, доставок, хранения и запаса на отказы вынесен в отдельный разбор — [WebSocket Chat at Scale](interview-cases/04.2-websocket-chat-capacity.md). Функциональная часть мессенджера — схема данных, порядок сообщений, статусы доставки — в [04.1-chat-messaging.md](interview-cases/04.1-chat-messaging.md).
 
 ---
 
@@ -1158,13 +1158,13 @@ Rolling update на 10 000 подов занимает часы, поэтому 
 - [Шардирование PostgreSQL](../06-databases/database-systems-catalog/postgresql/12-sharding.md)
 - [Kafka](../07-message-brokers-and-streaming/01-kafka.md) — транспорт для асинхронного пути
 - [Стоимость в облаке](../10-devops-and-observability/cloud/02-cloud-cost-and-architecture.md)
-- [Как подходить к задаче на собеседовании](interview-cases/00-how-to-approach.md) — порядок, тайминг и техника прикидок
+- [Как подходить к задаче на собеседовании](interview-cases/00.1-how-to-approach.md) — порядок, тайминг и техника прикидок
 - Разборы задач с highload-элементами:
-  - [Chat / messaging](interview-cases/04-chat-messaging.md) — WebSocket, порядок сообщений, доставка
-  - [WebSocket chat capacity drill](interview-cases/04.1-websocket-chat-capacity.md) — 1M connections, fan-out, blast radius и capacity planning
+  - [Chat / messaging](interview-cases/04.1-chat-messaging.md) — WebSocket, порядок сообщений, доставка
+  - [WebSocket chat capacity drill](interview-cases/04.2-websocket-chat-capacity.md) — 1M connections, fan-out, blast radius и capacity planning
   - [Uber](interview-cases/06-uber-ride-sharing.md) — гео-индекс и реальное время
   - [YouTube](interview-cases/07-youtube-video-platform.md) — видео на масштабе
-  - [Twitter feed](interview-cases/08-twitter-social-feed.md) — fan-out и знаменитости
+  - [Twitter feed](interview-cases/08.1-twitter-social-feed.md) — fan-out и знаменитости
   - [Netflix](interview-cases/09-netflix-streaming.md) — CDN и трафик
 - Внешние источники:
   - [High Scalability](http://highscalability.com/) — разборы реальных архитектур

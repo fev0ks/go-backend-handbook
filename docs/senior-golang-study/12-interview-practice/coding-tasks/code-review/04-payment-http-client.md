@@ -506,4 +506,4 @@ func TestClientSendPayment_SendsWireContract(test *testing.T) {
 - [Idempotency](../../../05-system-design/reliability-patterns/06-idempotency.md)
 - [Retry с backoff](../system-primitives/02-retry-with-backoff.md)
 - [Тестирование HTTP](../../../09-testing-and-quality/05-http-server-testing.md)
-- [Payment System](../../../05-system-design/interview-cases/11-payment-system.md)
+- [Payment System](../../../05-system-design/interview-cases/11.1-payment-system.md)

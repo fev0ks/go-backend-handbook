@@ -332,7 +332,7 @@ ceil(17 100 / 64) = 268 batch-транзакций/с
 `268 / 0,60 ≈ 447`, округлённо `450 batch-транзакций/с` с WAL, индексами и
 reservation rows. После распродажи короткий sold-out latch отсекает новые
 попытки раньше DB. Полная механика находится в
-[Stock / Inventory Service](./14-stock-inventory-service.md).
+[Stock / Inventory Service](./14.1-stock-inventory-service.md).
 
 Hot campaign получает `4 200 reserve/с`, тогда как строка с блокировкой на 5 мс имеет
 грубый предел около `200 транзакций/с`, а рабочий при 60% — около `120/с`.
@@ -556,10 +556,10 @@ TTL holds равен 15 минутам, а штатная Saga укладыва�
 
 ## Связанные материалы
 
-- [Как проходить System Design Interview](./00-how-to-approach.md)
-- [Stock / Inventory Service](./14-stock-inventory-service.md)
+- [Как проходить System Design Interview](./00.1-how-to-approach.md)
+- [Stock / Inventory Service](./14.1-stock-inventory-service.md)
 - [Promo Code Service](./22-promo-code-service.md)
-- [Payment System](./11-payment-system.md)
+- [Payment System](./11.1-payment-system.md)
 - [Saga и Outbox](../../04-architecture-and-patterns/patterns/09-saga-and-outbox.md)
 - [Распределённые транзакции: 2PC, 3PC, TCC и Saga](../../04-architecture-and-patterns/patterns/11-distributed-transactions-2pc-3pc-tcc.md)
 - [Backpressure и Load Shedding](../reliability-patterns/05-backpressure-and-shedding.md)

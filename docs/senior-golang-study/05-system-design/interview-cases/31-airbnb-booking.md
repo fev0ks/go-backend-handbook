@@ -635,10 +635,10 @@ Booking проверяет policy snapshot → локально отменяет
 
 - [Meeting Room Booking](./23-meeting-room-booking.md) — range conflicts и
   exclusion constraint
-- [Stock / Inventory Service](./14-stock-inventory-service.md) — exact reserve,
+- [Stock / Inventory Service](./14.1-stock-inventory-service.md) — exact reserve,
   hot resource и Saga
 - [Uber / Ride-Sharing](./06-uber-ride-sharing.md) — геоиндекс как candidate source
 - [Avito / Classifieds](./13-avito-classifieds.md) — фасетный поисковый индекс
-- [Payment System](./11-payment-system.md) — ledger, idempotency и reconciliation
+- [Payment System](./11.1-payment-system.md) — ledger, idempotency и reconciliation
 - [Saga, Outbox и compensation](../../04-architecture-and-patterns/patterns/09-saga-and-outbox.md)
 - [PostgreSQL: транзакции и блокировки](../../06-databases/database-systems-catalog/postgresql/04-transactions-and-locking.md)

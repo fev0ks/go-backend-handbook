@@ -541,7 +541,7 @@ quota возвращается → событие обновляет анали�
 ## Связанные материалы
 
 - [Rate Limiter](./03-rate-limiter.md) — алгоритмы ограничения потока
-- [Payment System](./11-payment-system.md) — idempotency, ledger и reconciliation
+- [Payment System](./11.1-payment-system.md) — idempotency, ledger и reconciliation
 - [PostgreSQL: транзакции и блокировки](../../06-databases/database-systems-catalog/postgresql/04-transactions-and-locking.md)
 - [PostgreSQL: outbox и idempotency](../../06-databases/database-systems-catalog/postgresql/14-outbox-and-idempotency.md)
 - [Saga и Outbox](../../04-architecture-and-patterns/patterns/09-saga-and-outbox.md)

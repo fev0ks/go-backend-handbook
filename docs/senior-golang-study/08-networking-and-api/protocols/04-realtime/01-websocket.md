@@ -542,7 +542,7 @@ env:
 | Когда уместно | Прототип, один инстанс в обозримом будущем | Комнаты и широковещание | Личные сообщения, миллионы соединений |
 | Цена | Падение инстанса рвёт все его соединения | При сорока инстансах тридцать девять выбрасывают событие | Ещё одно хранилище и его отказ |
 
-Подходы не исключают друг друга: широковещание в комнату идёт через pub/sub, личное сообщение — через таблицу. Разборы с числами — [Marketplace Messenger](../../../05-system-design/interview-cases/18-marketplace-messenger.md) и [WebSocket Chat at Scale](../../../05-system-design/interview-cases/04.1-websocket-chat-capacity.md).
+Подходы не исключают друг друга: широковещание в комнату идёт через pub/sub, личное сообщение — через таблицу. Разборы с числами — [Marketplace Messenger](../../../05-system-design/interview-cases/18-marketplace-messenger.md) и [WebSocket Chat at Scale](../../../05-system-design/interview-cases/04.2-websocket-chat-capacity.md).
 
 ---
 

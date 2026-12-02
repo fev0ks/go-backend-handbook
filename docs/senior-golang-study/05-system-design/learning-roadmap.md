@@ -44,13 +44,13 @@
 
 | № | Тема | Основной материал | Дополнительно |
 | ---: | --- | --- | --- |
-| 1 | Как устроено System Design Interview | [Как проходить System Design Interview](./interview-cases/00-how-to-approach.md) | — |
-| 2 | Что оценивает интервьюер | [Как проходить System Design Interview](./interview-cases/00-how-to-approach.md) | — |
-| 3 | Пять фаз разбора задачи | [Как проходить System Design Interview](./interview-cases/00-how-to-approach.md) | [C4-диаграммы: уровни и interview playbook](./c4-model/README.md) |
-| 4 | Уточняющие вопросы и границы задачи | [Как проходить System Design Interview](./interview-cases/00-how-to-approach.md) | — |
-| 5 | Оценка нагрузки в уме | [Back-of-envelope и вывод capacity](./interview-cases/00-how-to-approach.md) | — |
+| 1 | Как устроено System Design Interview | [Как проходить System Design Interview](./interview-cases/00.1-how-to-approach.md) | — |
+| 2 | Что оценивает интервьюер | [Как проходить System Design Interview](./interview-cases/00.1-how-to-approach.md) | — |
+| 3 | Пять фаз разбора задачи | [Как проходить System Design Interview](./interview-cases/00.1-how-to-approach.md) | [C4-диаграммы: уровни и interview playbook](./c4-model/README.md) |
+| 4 | Уточняющие вопросы и границы задачи | [Как проходить System Design Interview](./interview-cases/00.1-how-to-approach.md) | — |
+| 5 | Оценка нагрузки в уме | [Back-of-envelope и вывод capacity](./interview-cases/00.1-how-to-approach.md) | — |
 | 6 | REST API, идемпотентность и выбор топологии | [API design](../08-networking-and-api/api-design/README.md) | [Idempotency](./reliability-patterns/06-idempotency.md), [Монолит и микросервисы](../04-architecture-and-patterns/service-topologies/01-monolith-vs-modular-monolith-vs-microservices.md) |
-| 7 | Сквозной разбор ленты и каталога | [Avito / Classifieds](./interview-cases/13-avito-classifieds.md) | [Twitter / Social Feed](./interview-cases/08-twitter-social-feed.md) |
+| 7 | Сквозной разбор ленты и каталога | [Avito / Classifieds](./interview-cases/13-avito-classifieds.md) | [Twitter / Social Feed](./interview-cases/08.1-twitter-social-feed.md) |
 | 8 | Балансировка L4/L7 и gRPC | [CDN, балансировщик и reverse proxy](../08-networking-and-api/request-lifecycle/04-cdn-load-balancer-reverse-proxy.md) | [gRPC](../08-networking-and-api/protocols/03-api-styles/02-grpc.md) |
 | 9 | Consistent hashing и перенос данных | [Highload: шардирование](./highload-design-patterns.md) | [Шардирование PostgreSQL](../06-databases/database-systems-catalog/postgresql/12-sharding.md) |
 | 10 | API Gateway, reverse proxy и BFF | [Роли edge-компонентов](./external-request-flows/edge-and-proxy-patterns/01-edge-roles-and-terms.md) | [Сравнение API-протоколов и BFF](../08-networking-and-api/protocols/00-protocol-comparison.md) |
@@ -101,7 +101,7 @@ kill switch и rollback.
 аккаунта и кампаний, выбрать ключи шардирования, разнести hot account через escrow
 leases и объяснить ledger с reconciliation.
 
-Для углубления использовать [Payment System](./interview-cases/11-payment-system.md),
+Для углубления использовать [Payment System](./interview-cases/11.1-payment-system.md),
 [Promo Code Service](./interview-cases/22-promo-code-service.md) и
 [Hot rows and counters](../06-databases/database-systems-catalog/postgresql/highload-scenarios/04-hot-rows-and-counters.md).
 
@@ -137,7 +137,7 @@ leases и объяснить ledger с reconciliation.
 разбор. Главная часть упражнения — admission control, защита hot SKU/campaign и
 порядок отключения необязательных функций при пике ×20.
 
-Перед практикой полезно повторить [Stock / Inventory Service](./interview-cases/14-stock-inventory-service.md),
+Перед практикой полезно повторить [Stock / Inventory Service](./interview-cases/14.1-stock-inventory-service.md),
 [Promo Code Service](./interview-cases/22-promo-code-service.md) и
 [Backpressure and load shedding](./reliability-patterns/05-backpressure-and-shedding.md).
 
@@ -156,17 +156,17 @@ leases и объяснить ledger с reconciliation.
 
 | № | Тема | Основной материал | Дополнительно |
 | ---: | --- | --- | --- |
-| 33 | Messenger: соединения, порядок, большие чаты и presence | [Chat / Messaging](./interview-cases/04-chat-messaging.md) | [WebSocket Chat at Scale](./interview-cases/04.1-websocket-chat-capacity.md), [Marketplace Messenger](./interview-cases/18-marketplace-messenger.md) |
-| 34 | Avito: каталог, выдача и hot source | [Avito / Classifieds](./interview-cases/13-avito-classifieds.md) | [Twitter / Social Feed](./interview-cases/08-twitter-social-feed.md) |
+| 33 | Messenger: соединения, порядок, большие чаты и presence | [Chat / Messaging](./interview-cases/04.1-chat-messaging.md) | [WebSocket Chat at Scale](./interview-cases/04.2-websocket-chat-capacity.md), [Marketplace Messenger](./interview-cases/18-marketplace-messenger.md) |
+| 34 | Avito: каталог, выдача и hot source | [Avito / Classifieds](./interview-cases/13-avito-classifieds.md) | [Twitter / Social Feed](./interview-cases/08.1-twitter-social-feed.md) |
 | 35 | Фото-соцсеть и Stories | [Photo Stories Service](./interview-cases/25-photo-stories-service.md) | — |
 | 36 | Видеоплатформа: upload, transcoding, ABR, CDN и views | [YouTube / Video Platform](./interview-cases/07-youtube-video-platform.md) | [Netflix / Streaming](./interview-cases/09-netflix-streaming.md) |
-| 37 | Музыкальный streaming и playback | [Music Playlist Service](./interview-cases/17-music-playlist-service.md) | [Music Streaming Delivery](./interview-cases/17.1-music-streaming-delivery.md) |
+| 37 | Музыкальный streaming и playback | [Music Playlist Service](./interview-cases/17.1-music-playlist-service.md) | [Music Streaming Delivery](./interview-cases/17.2-music-streaming-delivery.md) |
 
 ### Практика недели
 
 [Twitch / Live Streaming Platform](./interview-cases/19-live-streaming-platform.md):
 спроектировать live video для 5 млн зрителей, а затем подключить
-[WebSocket Chat at Scale](./interview-cases/04.1-websocket-chat-capacity.md).
+[WebSocket Chat at Scale](./interview-cases/04.2-websocket-chat-capacity.md).
 Нужно отдельно посчитать media delivery и chat fan-out, а связь подсистем
 построить через события `stream.started` и `stream.ended`.
 
@@ -188,7 +188,7 @@ leases и объяснить ledger с reconciliation.
 | 38 | Билеты и защита от double booking | [Ticket Booking Service](./interview-cases/26-ticket-booking-service.md) | [Meeting Room Booking](./interview-cases/23-meeting-room-booking.md) |
 | 39 | Search и autocomplete | [Search / Autocomplete Service](./interview-cases/27-search-autocomplete-service.md) | [Elasticsearch/OpenSearch](../06-databases/database-systems-catalog/09-elasticsearch-and-opensearch.md) |
 | 40 | Taxi: Order, Trip, геоиндекс и matching | [Uber / Ride-Sharing](./interview-cases/06-uber-ride-sharing.md) | — |
-| 41 | Поведение на System Design Interview | [Фразы, deep dive, тупик и тренировка](./interview-cases/00-how-to-approach.md) | — |
+| 41 | Поведение на System Design Interview | [Фразы, deep dive, тупик и тренировка](./interview-cases/00.1-how-to-approach.md) | — |
 
 ### Практика недели
 
@@ -199,7 +199,7 @@ Payment Saga и отмену. Отдельно объяснить, почему 
 
 Для сравнения использовать [Uber / Ride-Sharing](./interview-cases/06-uber-ride-sharing.md),
 [Avito / Classifieds](./interview-cases/13-avito-classifieds.md),
-[Stock / Inventory](./interview-cases/14-stock-inventory-service.md) и
+[Stock / Inventory](./interview-cases/14.1-stock-inventory-service.md) и
 [Meeting Room Booking](./interview-cases/23-meeting-room-booking.md).
 
 ### Результат недели
@@ -228,7 +228,7 @@ Payment Saga и отмену. Отдельно объяснить, почему 
 - около 15 минут — один или два ключевых deep dive;
 - последние 5 минут — отказы, trade-offs и двухминутное резюме.
 
-После тренировки сверяться с [общим фреймворком интервью](./interview-cases/00-how-to-approach.md),
+После тренировки сверяться с [общим фреймворком интервью](./interview-cases/00.1-how-to-approach.md),
 записывать места, где решение появилось без числа или инварианта, и повторять
 только связанные материалы. Цель плана — не запомнить набор технологий, а
 научиться последовательно выводить архитектуру из требований, нагрузки и цены

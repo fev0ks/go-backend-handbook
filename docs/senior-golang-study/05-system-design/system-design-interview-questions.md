@@ -676,7 +676,7 @@
 
 ## Источники и подробные материалы
 
-- [Как проходить System Design Interview](./interview-cases/00-how-to-approach.md)
+- [Как проходить System Design Interview](./interview-cases/00.1-how-to-approach.md)
 - [Reliability Patterns](./reliability-patterns/README.md)
 - [External Request Flows](./external-request-flows/README.md)
 - [Monolith vs Modular Monolith vs Microservices](../04-architecture-and-patterns/service-topologies/01-monolith-vs-modular-monolith-vs-microservices.md)

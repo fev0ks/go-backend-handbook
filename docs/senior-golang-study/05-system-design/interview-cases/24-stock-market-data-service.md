@@ -620,7 +620,7 @@ Gateway заменяет pending quotes последним state → batch ос�
 
 ## Связанные материалы
 
-- [WebSocket Chat at Scale](./04.1-websocket-chat-capacity.md) — connection fleet и двухуровневый fan-out
+- [WebSocket Chat at Scale](./04.2-websocket-chat-capacity.md) — connection fleet и двухуровневый fan-out
 - [Twitch / Live Streaming](./19-live-streaming-platform.md) — региональная доставка большого realtime workload
 - [SSE и realtime-протоколы](../../08-networking-and-api/protocols/04-realtime/02-sse.md)
 - [WebSocket](../../08-networking-and-api/protocols/04-realtime/01-websocket.md)

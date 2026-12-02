@@ -553,7 +553,7 @@ artifact перестаёт помещаться в память, вводим r
 
 ## Связанные материалы
 
-- [Как проходить System Design Interview](./00-how-to-approach.md)
+- [Как проходить System Design Interview](./00.1-how-to-approach.md)
 - [Elasticsearch и OpenSearch](../../06-databases/database-systems-catalog/09-elasticsearch-and-opensearch.md)
 - [Redis как cache](../../06-databases/caching/01-redis-as-cache.md)
 - [Kafka](../../07-message-brokers-and-streaming/01-kafka.md)

@@ -646,10 +646,10 @@ Auction, ranking, pacing, credit risk, FX, налоги, privacy и антифр
 
 ## Связанные материалы
 
-- [Как проходить System Design Interview](./00-how-to-approach.md)
+- [Как проходить System Design Interview](./00.1-how-to-approach.md)
 - [Promo Code Service](./22-promo-code-service.md)
-- [Payment System](./11-payment-system.md)
-- [Stock Inventory Service](./14.1-stock-inventory-service.md)
+- [Payment System](./11.1-payment-system.md)
+- [Stock Inventory Service](./14.2-stock-inventory-service.md)
 - [Hot rows and counters](../../06-databases/database-systems-catalog/postgresql/highload-scenarios/04-hot-rows-and-counters.md)
 - [Идемпотентность](../reliability-patterns/06-idempotency.md)
 - [Saga и Outbox](../../04-architecture-and-patterns/patterns/09-saga-and-outbox.md)

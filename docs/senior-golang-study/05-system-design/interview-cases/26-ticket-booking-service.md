@@ -528,9 +528,9 @@ Token содержит `event_id`, `queue_entry_id`, окно допуска и 
 
 ## Связанные материалы
 
-- [Как проходить System Design Interview](./00-how-to-approach.md)
-- [Stock / Inventory Service](./14-stock-inventory-service.md)
-- [Payment System](./11-payment-system.md)
+- [Как проходить System Design Interview](./00.1-how-to-approach.md)
+- [Stock / Inventory Service](./14.1-stock-inventory-service.md)
+- [Payment System](./11.1-payment-system.md)
 - [Saga и Outbox](../../04-architecture-and-patterns/patterns/09-saga-and-outbox.md)
 - [Idempotency](../reliability-patterns/06-idempotency.md)
 - [PostgreSQL: транзакции и блокировки](../../06-databases/database-systems-catalog/postgresql/04-transactions-and-locking.md)

@@ -16,7 +16,7 @@
 - [Связанные материалы](#связанные-материалы)
 
 Разбор мессенджера торговой площадки: личный чат покупателя и продавца,
-привязанный к объявлению. В отличие от общего кейса [Chat / Messaging](./04-chat-messaging.md),
+привязанный к объявлению. В отличие от общего кейса [Chat / Messaging](./04.1-chat-messaging.md),
 здесь нет групп и медиа, зато важны независимость истории от жизненного цикла
 объявления, уведомления и рост долговременного хранилища.
 
@@ -945,7 +945,7 @@ lifecycle, таймаутов прокси и reconnect storms.
 
 ## Связанные материалы
 
-- [Chat / Messaging System](./04-chat-messaging.md) — группы, presence и общий messaging-case
+- [Chat / Messaging System](./04.1-chat-messaging.md) — группы, presence и общий messaging-case
 - [Avito / Classifieds](./13-avito-classifieds.md) — жизненный цикл объявлений
 - [Notification Service](./02-notification-service.md) — push, retry и dead letter queue
 - [Kafka](../../07-message-brokers-and-streaming/01-kafka.md)

@@ -537,4 +537,4 @@ Scheduler выбирает ячейки с next_poll_at <= now() в предел
 - [Circuit breaker](../reliability-patterns/03-circuit-breaker.md) — отказ внешнего поставщика
 - [Кэширование в Redis](../../06-databases/caching/01-redis-as-cache.md) — горячее чтение подборок
 - [Kafka](../../07-message-brokers-and-streaming/01-kafka.md) — транспорт событий о падении цены
-- [Как проходить System Design Interview](./00-how-to-approach.md) — фреймворк и техника прикидок
+- [Как проходить System Design Interview](./00.1-how-to-approach.md) — фреймворк и техника прикидок

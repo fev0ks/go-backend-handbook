@@ -14,7 +14,7 @@
 - [Interview-ready answer](#interview-ready-answer)
 - [Связанные материалы](#связанные-материалы)
 
-Разбор на 45–60 минут по [общему плану интервью](./00-how-to-approach.md).
+Разбор на 45–60 минут по [общему плану интервью](./00.1-how-to-approach.md).
 Основной deep dive — поиск подходящих подписок и надёжное создание оповещения.
 Доставку через внешние каналы раскрываем как отдельный контур, не проектируя
 заново весь [Notification Service](./02-notification-service.md).
@@ -465,7 +465,7 @@ alerts, восстановление курсора, истечение deadline
 
 ## Связанные материалы
 
-- [Как проходить System Design Interview](./00-how-to-approach.md) — рамки, тайминг и ведение обсуждения.
+- [Как проходить System Design Interview](./00.1-how-to-approach.md) — рамки, тайминг и ведение обсуждения.
 - [Notification Service](./02-notification-service.md) — каналы, квоты и доставка.
 - [Подписки на цену авиабилетов](./21-flight-price-alerts.md) — вариант с внешними источниками и ограниченным опросом.
 - [Avito / Classifieds](./13-avito-classifieds.md) — каталог и поисковая проекция.

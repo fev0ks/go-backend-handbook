@@ -534,9 +534,9 @@ egress, пропускную способность viewer broker и разме�
 
 ## Связанные материалы
 
-- [Как проходить System Design Interview](./00-how-to-approach.md)
+- [Как проходить System Design Interview](./00.1-how-to-approach.md)
 - [Upload и фоновая обработка файла](../external-request-flows/05-file-upload-and-background-processing-flow.md)
 - [Read-heavy запрос с CDN и кешем](../external-request-flows/02-read-heavy-request-with-cdn-and-cache.md)
-- [Twitter / Social Feed](./08-twitter-social-feed.md)
+- [Twitter / Social Feed](./08.1-twitter-social-feed.md)
 - [Kafka](../../07-message-brokers-and-streaming/01-kafka.md)
 - [Idempotency](../reliability-patterns/06-idempotency.md)
