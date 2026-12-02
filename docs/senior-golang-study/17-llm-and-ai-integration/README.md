@@ -4,6 +4,7 @@
 
 - [Что это за раздел](#что-это-за-раздел)
 - [Структура](#структура)
+- [Термины из AI-вакансий](#термины-из-ai-вакансий)
 - [Порядок чтения](#порядок-чтения)
 - [Что должен знать senior backend](#что-должен-знать-senior-backend)
 - [Внешние ссылки](#внешние-ссылки)
@@ -35,7 +36,7 @@
 ├── model-fundamentals/ как устроена модель, обучение и генерация
 ├── learning-path/     пошаговый практический маршрут по AI-агентам
 ├── api-integration/   как устроен вызов модели
-├── agents/            вызов инструментов и агентный цикл
+├── agents/            инструменты, агентный цикл, фреймворки и Foundry
 ├── quality/           промпты, grounding и измерение качества
 └── rag/               поиск по своим данным и генерация ответа
 ```
@@ -70,6 +71,9 @@
 - [04. Оркестрация агентами](./agents/04-orchestration.md) — схемы, реальные кейсы, брифинг подагента, частичные отказы, цена оркестрации
 - [05. MCP](./agents/05-mcp/README.md) — подпапка: протокол и stateless-модель ревизии 2026-07-28, stdio и Streamable HTTP, OAuth и угрозы агента, проектирование сервера, реализация на Go, практика к собеседованию
 - [06. Навыки](./agents/06-skills.md) — постепенное раскрытие, `SKILL.md`, отличие от MCP, промпта и поиска по документам
+- [07. Агентные фреймворки](./agents/07-orchestration-frameworks.md) — LangChain, LangGraph, Semantic Kernel, AutoGen, Microsoft Agent Framework и Strands; роли и критерии выбора
+- [08. Azure AI Foundry](./agents/08-azure-ai-foundry.md) — актуальное название Microsoft Foundry, Agent Service, hosted agents, память и эксплуатация
+- [10. Harness и coding agents](./agents/10-harness-and-coding-agents.md) — Claude Code и Codex: контекст и его сжатие, права, песочница, hooks, `AGENTS.md`, prompt injection, проверяемая работа с агентом
 
 **[quality/](./quality/README.md)** — инструкции, опора на данные и измерение
 
@@ -88,6 +92,28 @@
 - **security/** — подмена инструкций, недоверенный ввод, авторизация вызовов
 - **patterns/** — офлайн-обогащение данных моделью, замена модели детерминированными правилами, эмбеддинги вне RAG
 - **rag/02–06** — embeddings, векторные БД, чанкинг, гибридный поиск, подводные камни
+
+---
+
+## Термины из AI-вакансий
+
+Короткая карта для чтения требований. Она связывает названия с инженерными
+задачами; для первого знакомства достаточно обзорных статей по ссылкам.
+
+| Термин в вакансии | Что означает | Где читать |
+| --- | --- | --- |
+| Agents | Модель выбирает действия внутри управляемого приложением цикла | [Что такое агент](./agents/01-what-is-an-agent.md) |
+| Multi-agent workflows | Несколько агентов координируют работу над задачей | [Оркестрация](./agents/04-orchestration.md) |
+| LangChain / LangGraph / Semantic Kernel / AutoGen / Microsoft Agent Framework / Strands | Библиотеки для интеграции и организации агентных процессов | [Обзор фреймворков](./agents/07-orchestration-frameworks.md) |
+| Azure AI Foundry, Agent Service, hosted agents | Платформа и варианты размещения агентов | [Обзор Foundry](./agents/08-azure-ai-foundry.md) |
+| Memory | История, состояние процесса или сведения между сессиями | [Виды памяти в Foundry](./agents/08-azure-ai-foundry.md#memory-что-именно-сохраняется), [практика состояния](./learning-path/04-memory-state-and-autonomy.md) |
+| Prompt engineering | Проектирование инструкций, примеров и требований к ответу | [Промпты и контекст](./quality/02-prompting-grounding-and-hallucinations.md#prompt-engineering-и-context-engineering) |
+| RAG | Поиск данных и включение их в запрос модели | [Основы RAG](./rag/01-rag-fundamentals.md) |
+| Grounding | Опора ответа на конкретные источники и результаты API | [Grounding и RAG](./quality/02-prompting-grounding-and-hallucinations.md#grounding-и-rag) |
+| Tool / function calling | Модель предлагает вызов функции, приложение проверяет и выполняет его | [Вызов инструментов](./agents/02-tool-calling.md) |
+| Hallucination mitigation | Снижение риска выдуманных и неподтверждённых утверждений | [Меры снижения ошибок](./quality/02-prompting-grounding-and-hallucinations.md#как-снижать-риск-ошибок) |
+| Evaluation / evals | Проверка качества и поведения на наборе сценариев | [Оценка качества](./quality/01-evals.md) |
+| Harness, coding agents, Claude Code, Codex | Программа вокруг модели: цикл, права, песочница, контекст; инструменты для разработки на её основе | [Harness и coding agents](./agents/10-harness-and-coding-agents.md) |
 
 ---
 
@@ -157,3 +183,5 @@ flowchart LR
 - [Model Context Protocol](https://modelcontextprotocol.io/) — стандарт подключения инструментов
 - [pgvector](https://github.com/pgvector/pgvector) — векторный поиск в PostgreSQL
 - [Qdrant](https://qdrant.tech/), [Weaviate](https://weaviate.io/) — специализированные векторные БД
+- [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) — управляемая эксплуатация агентов
+- [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview) — оркестрация процессов с состоянием

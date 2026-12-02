@@ -16,8 +16,16 @@
     - [05. Реализация на Go](./05-mcp/05-go-implementation.md) — сервер без библиотек, конкурентность и отмена, официальный SDK, тесты
     - [06. Практика к собеседованию](./05-mcp/06-interview-practice.md) — задача проектирования по шагам, вопросы, красные флаги
 - [06. Навыки](./06-skills.md) — папка с инструкцией, постепенное раскрытие, отличие от MCP и промпта, свой реестр навыков на Go
+- [07. Агентные фреймворки](./07-orchestration-frameworks.md) — обзор LangChain, LangGraph, Semantic Kernel, AutoGen, Microsoft Agent Framework и Strands; что дают и как выбирать
+- [08. Azure AI Foundry](./08-azure-ai-foundry.md) — Microsoft Foundry, Agent Service, hosted agents, память, оценка и эксплуатация
+- [09. OpenClaw](./09-openclaw.md) — как запрос из чата доходит до внутреннего API, где проверяются права и когда достаточно обычного бота
+- [10. Harness и coding agents](./10-harness-and-coding-agents.md) — что Claude Code и Codex добавляют к модели: сборка и сжатие контекста, права и песочница, hooks, `AGENTS.md`, отличие от продуктового агента, prompt injection и проверяемая работа с агентом
 
 Примеры кода вынесены в [examples/](./examples/).
+
+Для знакомства с названиями из вакансий можно начать с материалов 07–09. Для реализации
+сначала читать 01–03, затем оркестрацию и обзор фреймворков. Инструкции и связь
+ответа с источниками разобраны в [материале о промптах и grounding](../quality/02-prompting-grounding-and-hallucinations.md).
 
 ---
 
@@ -30,7 +38,8 @@
 - если последовательность шагов известна заранее, это пайплайн, и агент здесь избыточен;
 - несколько агентов заводят ради контекста и параллельности, а не ради «ума»: исполнитель читает много, возвращает мало;
 - MCP стандартизует подключение инструментов, но не избавляет от их проектирования; с ревизии 2026-07-28 протокол stateless, и каждый запрос сам несёт версию и возможности клиента;
-- навык хранит процедуру вне постоянного контекста: в каждом запросе висит только описание.
+- навык хранит процедуру вне постоянного контекста: в каждом запросе висит только описание;
+- harness (Claude Code, Codex) — программа вокруг модели: права, песочница и hooks в ней, а не в модели, поэтому одна модель в разных harness'ах ведёт себя по-разному.
 
 ---
 
@@ -40,3 +49,8 @@
 - [Anthropic Tool use](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 - [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/skills)
+- [Claude Code](https://code.claude.com/docs/en/overview)
+- [Codex](https://developers.openai.com/codex)
+- [AGENTS.md](https://agents.md)
+- [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/)
+- [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
