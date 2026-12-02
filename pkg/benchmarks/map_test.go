@@ -6,19 +6,19 @@ import (
 )
 
 func BenchmarkMapsIntKey(b *testing.B) {
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		IntKey()
 	}
 }
 
 func BenchmarkMapsIntStructKey(b *testing.B) {
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		ShortInt32StructKey()
 	}
 }
 
 func BenchmarkMapsStringStructKey(b *testing.B) {
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		ShortStringStructKey()
 	}
 }
