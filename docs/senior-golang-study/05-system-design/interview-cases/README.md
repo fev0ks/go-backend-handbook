@@ -105,3 +105,9 @@ Interview-ready answer
 - [Reliability Patterns](../reliability-patterns/README.md) — таймауты, повторные попытки, circuit breaker, идемпотентность, SLO
 - [Брокеры сообщений и стриминг](../../07-message-brokers-and-streaming/00-comparison.md) — выбор брокера под задачу, разборы с числами
 - [Как проходить System Design Interview](./00-how-to-approach.md) — фреймворк и тайминг
+
+---
+
+## Личная подготовка
+
+[Личные заметки и подготовка к интервью](./_personal-interview-retrospectives/README.md) — локальные ретроспективы и общая база ответов об опыте, мотивации и работе с командой для разных компаний. Каталог исключён из Git; ссылка доступна в локальной рабочей копии с личными материалами.
