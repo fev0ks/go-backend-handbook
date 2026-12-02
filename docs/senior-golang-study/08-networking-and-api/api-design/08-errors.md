@@ -329,6 +329,7 @@ func customErrorHandler(ctx context.Context, mux *runtime.ServeMux,
 ## Связанные документы
 
 - [REST и семантика HTTP](../protocols/03-api-styles/01-rest-and-http-semantics.md) — какой код возвращать, спорные пары кодов, условные запросы.
+- [Context и ошибки](../../04-architecture-and-patterns/patterns/go-code-patterns/04-context-and-errors.md) — где в Go-сервисе выставлять код ответа: доменные виды ошибок и один interceptor/middleware вместо кода в каждом обработчике.
 - [01-principles.md](./01-principles.md)
 - [03-http-methods.md](./03-http-methods.md) — идемпотентность ретраев.
 - [06-cross-cutting-concerns.md](./06-cross-cutting-concerns.md) — `Idempotency-Key`.

@@ -11,7 +11,7 @@ Go не поощряет тяжёлую объектную иерархию. П�
 - [01. Зависимости и композиция](./01-dependencies-and-composition.md) — small interfaces, constructor injection, functional options
 - [02. Обёртки поведения](./02-behavior-wrapping.md) — middleware, adapter, decorator
 - [03. Домен и доступ к данным](./03-domain-and-data-access.md) — strategy, repository, unit of work
-- [04. Context и ошибки](./04-context-and-errors.md) — context boundaries, error wrapping, checklist, interview-ready answer
+- [04. Context и ошибки](./04-context-and-errors.md) — context boundaries, error wrapping, где выставлять HTTP/gRPC-коды ошибок, где логировать, checklist, interview-ready answer
 
 ---
 
