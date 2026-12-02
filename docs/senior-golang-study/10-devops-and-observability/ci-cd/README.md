@@ -5,6 +5,7 @@
 ## Материалы
 
 - [01 Концепции](./01-concepts.md) — CI vs CD, анатомия пайплайна, triggers, runners, secrets, deployment strategies
+- [02 Сквозной деплой и секреты](./02-end-to-end-deploy-and-secrets.md) — путь от коммита до Pod: секреты пайплайна и приложения, OIDC, helm upgrade и GitOps, ESO, окружения, ротация, диагностика
 
 ### GitHub Actions
 

@@ -77,22 +77,18 @@ Kubernetes API.
 Для обычного Kubernetes `Secret` путь выглядит так:
 
 ```mermaid
-flowchart LR
-    Source["Источник значения<br/>хранилище секретов, CI/CD или человек"]
-    Writer["Создатель Secret<br/>kubectl, пайплайн или контроллер"]
-    API["kube-apiserver<br/>проверяет доступ и принимает объект"]
-    Etcd["etcd<br/>хранит объект Secret"]
-    Kubelet["kubelet нужного worker node<br/>получает Secret через API"]
-    Container["Container<br/>получает env или файл"]
-    App["Процесс приложения<br/>читает значение"]
-
-    Source --> Writer
-    Writer -->|"create / update"| API
-    API --> Etcd
-    Etcd --> API
-    API -->|"только если Secret нужен Pod"| Kubelet
-    Kubelet --> Container
-    Container --> App
+flowchart TB
+    subgraph write["1. Запись: при создании или изменении значения"]
+        direction LR
+        Source["Источник значения<br/>человек, CI/CD<br/>или хранилище"] --> Writer["kubectl, пайплайн<br/>или контроллер"]
+        Writer -->|"create"| API["kube-apiserver<br/>проверяет права,<br/>сохраняет в etcd"]
+    end
+    subgraph read["2. Доставка: при запуске Pod"]
+        direction LR
+        Kubelet["kubelet узла<br/>берёт из API только<br/>Secret этого Pod"] -->|"env или файл"| Cont["контейнер"]
+        Cont --> App["процесс<br/>читает значение"]
+    end
+    write -->|"Pod ссылается на Secret по имени"| read
 ```
 
 По шагам:
@@ -248,6 +244,8 @@ flowchart LR
 4. проверяет не только завершение обновления по таймауту, но и сигналы самого приложения;
 5. умеет безопасно остановить обновление на полпути;
 6. предпочитает обратно совместимые миграции и движение вперёд, не полагаясь только на откат.
+
+Тот же flow на конкретном примере — с OIDC в CI, `helm upgrade`, External Secrets Operator и Go-сервисом — разобран в [сквозном разборе деплоя и секретов](../ci-cd/02-end-to-end-deploy-and-secrets.md).
 
 ---
 
