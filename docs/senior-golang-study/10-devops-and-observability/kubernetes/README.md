@@ -34,6 +34,7 @@
 | 11 | [Постоянное хранилище](./11-persistent-storage-pv-pvc-and-storageclass.md) | связать Pod, PVC, PV, StorageClass, CSI-драйвер и реальный том |
 | 12 | [Сеть: Pod IP, DNS, Service и Ingress](./12-networking-service-dns-and-ingress.md) | пройти путь запроса от внешнего клиента до процесса и различать Service, Ingress, Gateway API и NetworkPolicy |
 | 13 | [Практический разбор манифеста](./13-practical-manifest-review.md) | связать Ingress, Service, Deployment, worker, StatefulSet, PVC и конфигурацию в одной системе |
+| 14 | [Argo Workflows](./14-argo-workflows.md) | описать зависимости пакетной сверки, передать результаты между подами и безопасно повторить шаг после сбоя |
 
 ---
 
