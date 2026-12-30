@@ -7,7 +7,7 @@
 ## Как теперь читать проект
 
 - `topics/` — теперь это основной слой навигации и физической раскладки примеров по темам.
-- `docs/senior-golang-study` — отдельный теоретический трек по подготовке к Senior Go Developer вакансиям.
+- `docs` — отдельный теоретический трек по подготовке к Senior Go Developer вакансиям.
 - `topics/01-language-basics` — базовые заметки по языку: `slice`, `map`, `defer`, `interfaces`, `pointers`, `structs`, строки.
 - `topics/02-concurrency` — `chan`, goroutine, multithreading, rate limiting, lock-free и concurrency patterns.
 - `topics/03-runtime-and-internals` — `atomic`, alignment, typed `nil`, netpoll, syscall, tracing, generics, low-level поведение runtime.
@@ -57,8 +57,8 @@
 
 ## Теория И Подготовка
 
-- [docs/senior-golang-study/README.md](./docs/senior-golang-study/README.md)
-- [docs/senior-golang-study/05-system-design/README.md](./docs/senior-golang-study/05-system-design/README.md)
-- [docs/senior-golang-study/06-databases/README.md](./docs/senior-golang-study/06-databases/README.md)
-- [docs/senior-golang-study/07-message-brokers-and-streaming/README.md](./docs/senior-golang-study/07-message-brokers-and-streaming/README.md)
-- [docs/senior-golang-study/12-interview-practice/README.md](./docs/senior-golang-study/12-interview-practice/README.md)
+- [docs/README.md](./docs/README.md)
+- [docs/05-system-design/README.md](./docs/05-system-design/README.md)
+- [docs/06-databases/README.md](./docs/06-databases/README.md)
+- [docs/07-message-brokers-and-streaming/README.md](./docs/07-message-brokers-and-streaming/README.md)
+- [docs/12-interview-practice/README.md](./docs/12-interview-practice/README.md)

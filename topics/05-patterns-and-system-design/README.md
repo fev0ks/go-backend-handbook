@@ -17,5 +17,5 @@
 - небольшие design-oriented упражнения.
 
 Связанная теория:
-- [Go code patterns](../../docs/senior-golang-study/04-architecture-and-patterns/patterns/01-go-code-patterns.md)
-- [Architecture patterns](../../docs/senior-golang-study/04-architecture-and-patterns/patterns/02-architecture-patterns.md)
+- [Go code patterns](../../docs/04-architecture-and-patterns/patterns/go-code-patterns/README.md)
+- [Architecture patterns](../../docs/04-architecture-and-patterns/patterns/02-architecture-patterns.md)

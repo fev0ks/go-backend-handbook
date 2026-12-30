@@ -3,6 +3,6 @@ trace.out
 .idea/
 
 # Personal, do not commit: NDA-разборы, ретроспективы интервью, подготовка к компаниям
-docs/senior-golang-study/00_private/
+**/00_private/
 
 tmp/
