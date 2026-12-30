@@ -74,6 +74,8 @@
 - [07. Агентные фреймворки](./agents/07-orchestration-frameworks.md) — LangChain, LangGraph, Semantic Kernel, AutoGen, Microsoft Agent Framework и Strands; роли и критерии выбора
 - [08. Azure AI Foundry](./agents/08-azure-ai-foundry.md) — актуальное название Microsoft Foundry, Agent Service, hosted agents, память и эксплуатация
 - [10. Harness и coding agents](./agents/10-harness-and-coding-agents.md) — Claude Code и Codex: контекст и его сжатие, права, песочница, hooks, `AGENTS.md`, prompt injection, проверяемая работа с агентом
+- [11. Архитектура агента поддержки](./agents/11-support-agent-architecture.md) — разбор на примере каршеринга: маршрутизатор, контекст, пауза на решение сотрудника, инструменты и оценка качества
+- [12. Policy Engine и токены агента](./agents/12-agent-authorization.md) — правила действий в коде, делегирование, короткие токены по одобрению и защита от повторной корректировки
 
 **[quality/](./quality/README.md)** — инструкции, опора на данные и измерение
 
@@ -114,6 +116,7 @@
 | Hallucination mitigation | Снижение риска выдуманных и неподтверждённых утверждений | [Меры снижения ошибок](./quality/02-prompting-grounding-and-hallucinations.md#как-снижать-риск-ошибок) |
 | Evaluation / evals | Проверка качества и поведения на наборе сценариев | [Оценка качества](./quality/01-evals.md) |
 | Harness, coding agents, Claude Code, Codex | Программа вокруг модели: цикл, права, песочница, контекст; инструменты для разработки на её основе | [Harness и coding agents](./agents/10-harness-and-coding-agents.md) |
+| Policy Engine, human-in-the-loop | Код проверяет действия модели, рискованные согласует человек | [Policy Engine и токены агента](./agents/12-agent-authorization.md) |
 
 ---
 
