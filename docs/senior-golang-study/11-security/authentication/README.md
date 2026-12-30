@@ -11,6 +11,8 @@
 5. Обзор методов — сравнение session / JWT / API key, когда что выбирать.
 6. JWT — детальный разбор структуры, выпуска, верификации, refresh flow.
 7. Авторизация — RBAC, permission middleware, resource-level проверки.
+8. Подтверждение операций — отдельный токен для смены почты и пароля.
+9. Права для эндпоинтов — где указать право метода и как не вести список методов вручную.
 
 ## Материалы
 
@@ -21,6 +23,10 @@
 - [05. Методы аутентификации: сравнение](./05-authentication-methods-overview.md) — opaque session vs JWT vs API key, таблица сравнения, гибридный паттерн, MFA
 - [06. JWT](./06-jwt.md) — структура, HS256 vs RS256, standard claims, выпуск/верификация в Go, refresh token rotation, ревокация, хранение в браузере
 - [07. Авторизация и RBAC](./07-authorization-and-rbac.md) — роли и разрешения, middleware, resource-level access, ABAC, IDOR-защита
+- [08. Токен подтверждения операции](./08-operation-confirmation-tokens.md) — одноразовый код и токен `VERIFY`, атомарное погашение, заявка на смену почты в PostgreSQL, повтор между двумя базами
+- [09. Права для эндпоинтов](./09-endpoint-permissions.md) — роли в PDP, право в proto option и маршруте REST, новые методы, аудит
+
+Права ИИ-агента и токены по поручению разобраны в разделе про LLM: [Policy Engine и токены агента](../../17-llm-and-ai-integration/agents/12-agent-authorization.md).
 
 ## Что важно уметь объяснить
 
