@@ -59,11 +59,15 @@ some-topic/
 - базы данных и storage: `06-databases`
 - брокеры и стриминг: `07-message-brokers-and-streaming`
 - HTTP/API/networking: `08-networking-and-api`
-- concurrency/performance/profiling: `09-concurrency-and-performance`
-- testing: `10-testing-and-quality`
-- Docker/Kubernetes/observability/logs/metrics/traces: `11-devops-and-observability`
-- security/secrets: `12-security`
-- interview drills and answer templates: `13-interview-practice`
+- concurrency/performance/profiling: `01-go-core/concurrency-and-performance`
+- testing: `09-testing-and-quality`
+- Docker/Kubernetes/observability/logs/metrics/traces: `10-devops-and-observability`
+- security/secrets: `11-security`
+- interview drills and answer templates: `12-interview-practice`
+- изменения между версиями Go: `15-go-version-differences`
+- алгоритмы и структуры данных: `16-algorithms-and-data-structures`
+- LLM, RAG, агенты: `17-llm-and-ai-integration`
+- blockchain и Web3: `18-blockchain-and-web3`
 
 Если тема пересекается с несколькими разделами:
 - класть основной материал туда, где он будет чаще искаться;

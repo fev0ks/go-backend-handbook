@@ -445,7 +445,7 @@ HTML = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Senior Golang Study</title>
+<title>Go Backend Handbook</title>
 <script src="https://cdn.jsdelivr.net/npm/marked@11.1.0/marked.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -467,7 +467,7 @@ HTML = """<!DOCTYPE html>
 <body>
 <nav id="sidebar">
   <div id="sidebar-top">
-    <div id="logo">&#9889; Senior Golang Study</div>
+    <div id="logo">&#9889; Go Backend Handbook</div>
     <div id="stats"></div>
     <input id="search" type="text" placeholder="/ поиск..." autocomplete="off" spellcheck="false">
   </div>
@@ -478,7 +478,7 @@ HTML = """<!DOCTYPE html>
   <div id="content-wrap">
     <div id="content">
       <div id="welcome">
-        <h1>&#9889; Senior Golang Study</h1>
+        <h1>&#9889; Go Backend Handbook</h1>
         <p>Материалы для подготовки к собеседованию на senior Go-разработчика.<br>
         Выберите тему в боковой панели.</p>
         <div class="shortcuts">
