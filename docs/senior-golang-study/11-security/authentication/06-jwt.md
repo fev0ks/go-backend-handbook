@@ -208,7 +208,13 @@ func (s *TokenService) Verify(raw string) (*Claims, error) {
 
 ### Middleware для HTTP
 
+Middleware кладёт проверенные данные токена (`*Claims`) в контекст текущего HTTP-запроса. `claimsKey` — ключ, по которому следующий обработчик найдёт эти данные. Объявляем его на уровне пакета с собственным закрытым типом `claimsContextKey`. При сравнении ключей учитываются и тип, и значение, поэтому одноимённый ключ из другого пакета не перезапишет данные. Строковые ключи вроде `"claims"` могут совпасть.
+
 ```go
+type claimsContextKey struct{}
+
+var claimsKey = claimsContextKey{}
+
 func JWTMiddleware(svc *TokenService) func(http.Handler) http.Handler {
     return func(next http.Handler) http.Handler {
         return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -242,9 +248,11 @@ func extractBearerToken(r *http.Request) string {
 // Хелпер для получения claims в хэндлере
 func ClaimsFromContext(ctx context.Context) (*Claims, bool) {
     c, ok := ctx.Value(claimsKey).(*Claims)
-    return c, ok
+    return c, ok && c != nil
 }
 ```
+
+`context.WithValue(r.Context(), claimsKey, claims)` создаёт дочерний контекст. Он наследует дедлайн исходного запроса и отменяется вместе с ним. Middleware передаёт дальше запрос с этим контекстом через `r.WithContext(ctx)`. В обработчике вызываем `ClaimsFromContext(r.Context())`. Если middleware не передал claims, функция вернёт `false`, и защищённый обработчик может ответить `401 Unauthorized`.
 
 ---
 
@@ -345,16 +353,26 @@ func (s *TokenService) Verify(raw string) (*Claims, error) {
 
 ## Где хранить в браузере
 
-| Хранилище | XSS риск | CSRF риск | Итог |
-|---|---|---|---|
-| `localStorage` | высокий (JS читает) | нет | не использовать для auth |
-| `sessionStorage` | высокий (JS читает) | нет | не использовать для auth |
-| `HttpOnly cookie` | нет (JS не читает) | есть (нужен SameSite/CSRF) | рекомендуется |
-| `memory` (JS переменная) | низкий | нет | хорошо, но теряется при перезагрузке |
+| Хранилище | Может ли JavaScript прочитать токен при XSS? | Как токен попадает в запрос | Итог |
+| --- | --- | --- | --- |
+| `localStorage` | Да | Код приложения добавляет его в заголовок `Authorization` | Токен доступен JavaScript и сохраняется после закрытия страницы |
+| `sessionStorage` | Да | Код приложения добавляет его в заголовок `Authorization` | Токен доступен JavaScript в пределах сеанса вкладки |
+| `HttpOnly cookie` | JavaScript не может прочитать cookie | Браузер прикладывает cookie автоматически, когда разрешают её настройки | Для запросов с cookie нужна защита от CSRF |
+| Память приложения | Токен может быть доступен вредоносному скрипту, пока открыта страница | Код приложения добавляет его в заголовок `Authorization` | Токен теряется при перезагрузке |
 
-**Рекомендованный паттерн:**
-- Access token — в памяти (JS variable): короткоживущий, теряется при reload — нормально, есть refresh
-- Refresh token — в `HttpOnly Secure SameSite=Strict` cookie: JS не читает, CSRF не страшен при Strict
+### SameSite и CSRF
+
+**CSRF** (Cross-Site Request Forgery) — подделка запроса с другого сайта. Например, Анна вошла в `app.example.org`. Она открывает посторонний сайт, и тот инициирует отправку формы на `app.example.org`. Если браузер приложит cookie её сеанса, а сервер проверит только сеанс, запрос может изменить настройки Анны. Постороннему сайту для этого достаточно отправить запрос. Значение cookie ему знать не нужно. [Разбор CSRF и способов защиты](../cors-and-browser-api-security/03-csrf.md)
+
+`HttpOnly` ограничивает чтение cookie из JavaScript. `SameSite` задаёт, при каких переходах и запросах браузер отправляет cookie:
+
+- **`Strict`.** Браузер отправляет cookie только в контексте того же сайта.
+- **`Lax`.** Браузер также отправляет её при обычном переходе по ссылке с другого сайта. При отправке формы через `POST` с другого сайта явно заданный `Lax` не даст приложить cookie.
+- **`None`.** Cookie можно отправлять и с другого сайта. Для этого требуется атрибут `Secure`, а браузер может применять дополнительные ограничения на сторонние cookie.
+
+Для изменяющих запросов с cookie приложение может дополнительно проверять `Origin` или CSRF-токен, связанный с сеансом. Такой токен фронтенд получает от своего сервера и передаёт в запросе отдельным заголовком. Сервер проверяет его перед изменением данных. При XSS вредоносный код уже выполняется внутри приложения и может отправлять запросы в его контексте, даже если cookie отмечена `HttpOnly`.
+
+Один вариант для браузерного клиента — короткоживущий access token в памяти и refresh token в cookie с `HttpOnly` и `Secure`. Для cookie задаём подходящий режим `SameSite` и защищаем запрос обновления токена с учётом схемы входа.
 
 ---
 
