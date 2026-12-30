@@ -1,4 +1,4 @@
-module test.com
+module github.com/fev0ks/go-backend-handbook
 
 go 1.26
 

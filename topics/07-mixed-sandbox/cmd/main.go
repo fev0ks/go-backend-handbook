@@ -10,10 +10,10 @@ import (
 	"runtime"
 	"time"
 
-	"test.com/pkg/funcs"
-	"test.com/pkg/logging"
-	aliasForLogging "test.com/pkg/pkg/logging"
-	"test.com/pkg/types"
+	"github.com/fev0ks/go-backend-handbook/pkg/funcs"
+	"github.com/fev0ks/go-backend-handbook/pkg/logging"
+	aliasForLogging "github.com/fev0ks/go-backend-handbook/pkg/pkg/logging"
+	"github.com/fev0ks/go-backend-handbook/pkg/types"
 )
 
 const (

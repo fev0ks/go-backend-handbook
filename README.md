@@ -1,4 +1,4 @@
-# LearnGoLang
+# go-backend-handbook
 
 Личный учебный репозиторий по Go: здесь собраны короткие эксперименты, разборы языковых ловушек, interview-задачи и небольшие sandbox-примеры.
 
@@ -46,19 +46,19 @@
 
 ## Тематическая карта
 
-- [topics/01-language-basics/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/topics/01-language-basics/README.md)
-- [topics/02-concurrency/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/topics/02-concurrency/README.md)
-- [topics/03-runtime-and-internals/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/topics/03-runtime-and-internals/README.md)
-- [topics/04-storage-and-integrations/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/topics/04-storage-and-integrations/README.md)
-- [topics/05-patterns-and-system-design/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/topics/05-patterns-and-system-design/README.md)
-- [topics/06-algorithms-and-tasks/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/topics/06-algorithms-and-tasks/README.md)
-- [topics/07-mixed-sandbox/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/topics/07-mixed-sandbox/README.md)
-- [topics/08-interview-prep/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/topics/08-interview-prep/README.md)
+- [topics/01-language-basics/README.md](./topics/01-language-basics/README.md)
+- [topics/02-concurrency/README.md](./topics/02-concurrency/README.md)
+- [topics/03-runtime-and-internals/README.md](./topics/03-runtime-and-internals/README.md)
+- [topics/04-storage-and-integrations/README.md](./topics/04-storage-and-integrations/README.md)
+- [topics/05-patterns-and-system-design/README.md](./topics/05-patterns-and-system-design/README.md)
+- [topics/06-algorithms-and-tasks/README.md](./topics/06-algorithms-and-tasks/README.md)
+- [topics/07-mixed-sandbox/README.md](./topics/07-mixed-sandbox/README.md)
+- [topics/08-interview-prep/README.md](./topics/08-interview-prep/README.md)
 
 ## Теория И Подготовка
 
-- [docs/senior-golang-study/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/docs/senior-golang-study/README.md)
-- [docs/senior-golang-study/05-system-design/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/docs/senior-golang-study/05-system-design/README.md)
-- [docs/senior-golang-study/06-databases/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/docs/senior-golang-study/06-databases/README.md)
-- [docs/senior-golang-study/07-message-brokers-and-streaming/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/docs/senior-golang-study/07-message-brokers-and-streaming/README.md)
-- [docs/senior-golang-study/13-interview-practice/README.md](/Users/fev0ks/Projects/personal/LearnGoLang/docs/senior-golang-study/13-interview-practice/README.md)
+- [docs/senior-golang-study/README.md](./docs/senior-golang-study/README.md)
+- [docs/senior-golang-study/05-system-design/README.md](./docs/senior-golang-study/05-system-design/README.md)
+- [docs/senior-golang-study/06-databases/README.md](./docs/senior-golang-study/06-databases/README.md)
+- [docs/senior-golang-study/07-message-brokers-and-streaming/README.md](./docs/senior-golang-study/07-message-brokers-and-streaming/README.md)
+- [docs/senior-golang-study/12-interview-practice/README.md](./docs/senior-golang-study/12-interview-practice/README.md)
